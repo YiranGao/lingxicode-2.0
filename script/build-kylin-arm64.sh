@@ -144,8 +144,15 @@ export PATH="$HOME/.bun/bin:$PATH"
 cd "$PROJECT_DIR"
 if [ "$SYNC_SOURCE" = true ]; then
     if git rev-parse --git-dir >/dev/null 2>&1; then
+        BEFORE=$(git rev-parse HEAD 2>/dev/null || echo "")
         if git fetch origin dev > /dev/null 2>&1 && git reset --hard origin/dev > /dev/null 2>&1; then
-            dim "  已与 Windows 侧的 dev 分支保持一致"
+            AFTER=$(git rev-parse HEAD)
+            dim "  已与 Windows 侧的 dev 分支保持一致（${AFTER:0:8}）"
+            # 提交发生变化时，本脚本自身也可能被更新了。重新加载脚本后再继续，
+            # 避免脚本在执行过程中被改写而导致后面的内容错乱。
+            if [ "$BEFORE" != "$AFTER" ]; then
+                exec bash "$SCRIPT_DIR/$(basename "$0")" "$@"
+            fi
         else
             err "  同步 Windows 侧的提交失败（Windows 侧的工程暂时无法访问）"
             err "  确认使用当前代码时，可以加上 --no-sync 重新运行"
