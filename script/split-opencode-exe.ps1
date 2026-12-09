@@ -7,7 +7,7 @@
     可执行文件本体（约 250 MB）超过 git 托管平台 100 MB 单文件限制，不入库；入库的
     是每卷 99 MB 的分卷（.part-001、.part-002、.part-003）与校验清单
     opencode[.exe].sha256（记录可执行文件本体与各卷的 SHA256）。
-    处理逻辑与 build-win-x64.ps1 构建时、build-win10-x64-release-package.ps1
+    处理逻辑与 build-win-x64.ps1 构建时、build-win-x64-release-package.ps1
     打包时恢复校验的部分一致：打包脚本在可执行文件缺失时会从分卷合并恢复，
     并用本清单核对其完整性。
 
