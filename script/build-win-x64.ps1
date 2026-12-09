@@ -15,7 +15,9 @@
 .PARAMETER Channel
     发布通道：latest、dev、beta（默认：latest）
 
-    强制重新构建 Web UI，即使 dist 目录已有产物（默认：有产物时自动跳过）
+.PARAMETER ReuseWebUI
+    已有的网页界面编译结果有效时，跳过网页界面的编译，用于连续构建或反复调试构建脚本。
+    默认每次都重新编译网页界面；网页界面的内容没有变化时，不会重新压缩。
 
 .PARAMETER SkipCacheParsers
     跳过解析器下载步骤
@@ -36,6 +38,7 @@ param(
     [string]$Channel = "latest",
     [switch]$SkipCacheParsers,
     [switch]$SkipBuild,
+    [switch]$ReuseWebUI,
     [switch]$Clean
 )
 
@@ -204,6 +207,7 @@ Write-Host "  配置信息:" -ForegroundColor White
 Write-Host "    项目根目录:  $ProjectRoot"
 Write-Host "    输出目录:    $OutputDir"
 Write-Host "    解析器缓存:  $ParsersCacheDir"
+Write-Host "    复用网页界面: $ReuseWebUI"
 
 if ($script:BuildErrors.Count -gt 0) {
     Write-Host ""
@@ -219,6 +223,7 @@ if ($Clean) {
     $cleanDirs = @(
         (Join-Path $BuildDir "dist")
         (Join-Path $ProjectRoot "packages\app\dist")
+        (Join-Path $BuildDir ".cache")
         $OutputDir
     )
     foreach ($d in $cleanDirs) {
@@ -300,6 +305,9 @@ if ($SkipBuild) {
     $env:OPENCODE_TARGET = "windows-x64"
 
     $buildArgs = @("run", "script/build.ts", "--skip-install")
+    if ($ReuseWebUI) {
+        $buildArgs += "--reuse-web-ui"
+    }
 
     Write-Info "执行: bun $($buildArgs -join ' ')"
 

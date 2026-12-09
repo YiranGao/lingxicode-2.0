@@ -32,6 +32,8 @@ const baselineFlag = process.argv.includes("--baseline")
 const requestedTarget = process.env.OPENCODE_TARGET
 const skipInstall = process.argv.includes("--skip-install")
 const skipWebUi = process.argv.includes("--skip-web-ui")
+// LingxiCode 新增：已有的网页界面编译结果有效时，跳过编译
+const reuseWebUi = process.argv.includes("--reuse-web-ui")
 const solidPlugin = createSolidTransformPlugin()
 const highlights = Script.preview ? undefined : embed(process.env.OPENCODE_RELEASE_NOTES)
 const releaseAssets = new Map<string, Promise<Map<string, string>>>()
@@ -73,7 +75,12 @@ if (!targets.length) throw new Error(`Unknown build target: ${requestedTarget}`)
 if (!skipInstall)
   await $`bun install --os="*" --cpu="*" --libc="*" @opentui/core@${pkg.dependencies["@opentui/core"]} @opencode/pty@${pkg.dependencies["@opencode/pty"]}`
 const appArchive = path.join(dir, ".cache", "bun-app-archive.bin")
-await Bun.write(appArchive, await buildAppArchive(Script.channel, Script.version, { skipBuild: skipWebUi }))
+// LingxiCode：把压缩结果的存放位置传进去，网页界面的内容没有变化时会使用已有的压缩结果
+await buildAppArchive(Script.channel, Script.version, {
+  skipBuild: skipWebUi,
+  reuseBuild: reuseWebUi,
+  archivePath: appArchive,
+})
 const appAssetsPlugin: BunPlugin = {
   name: "opencode-app-assets",
   setup(build) {
