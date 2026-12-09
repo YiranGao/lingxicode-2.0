@@ -6,7 +6,7 @@
     全自动构建流程，依次执行：
     1. 环境检查（Bun、磁盘空间、依赖）
     2. 解析器缓存下载（tree-sitter WASM + SCM）
-    3. CLI 二进制编译
+    3. 类型检查与 CLI 二进制编译
     4. 冒烟测试（验证生成的 exe）
 
 .PARAMETER OutputDir
@@ -299,6 +299,23 @@ if ($SkipBuild) {
         Write-Fail "opencode.exe 未找到: $ExePath"
     }
 } else {
+    # 构建之前先做类型检查（约十几秒），检查命令行程序和终端界面的全部源码。
+    # 实际运行的验证发现不了类型错误，所以每次构建都检查一遍；不通过就停止，不执行构建。
+    Write-Info "正在做类型检查..."
+    Push-Location $BuildDir
+    $prevErrorAction = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    & bun check --no-script -b 2>&1 | ForEach-Object { Write-Info $_ }
+    $typecheckExit = $LASTEXITCODE
+    $ErrorActionPreference = $prevErrorAction
+    Pop-Location
+    if ($typecheckExit -ne 0) {
+        Write-Fail "类型检查未通过（退出码: $typecheckExit）。请根据上面的提示修复后重新构建"
+        Write-Host ""
+        Write-Host "类型检查未通过，已停止，没有执行构建。" -ForegroundColor Red
+        exit 1
+    }
+
     Push-Location $BuildDir
     $env:OPENCODE_CHANNEL = $Channel
     $env:OPENCODE_VERSION = $Version
