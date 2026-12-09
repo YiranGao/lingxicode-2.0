@@ -330,5 +330,6 @@ cat > "packages/cli/dist/$BUILD_TARGET/build-info.json" << BIEOF
 BIEOF
 dim "  构建信息: packages/cli/dist/$BUILD_TARGET/build-info.json"
 echo ""
-info "  接下来: 在 Windows 侧运行 script\\build-kylin-arm64-release-package.ps1 完成打包"
+# 输出函数会解释字符串中的转义符，路径里的反斜杠要写成四个才能原样显示一个
+info "  接下来: 在 Windows 侧运行 script\\\\build-kylin-arm64-release-package.ps1 完成打包"
 echo ""
