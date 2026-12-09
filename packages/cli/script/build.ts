@@ -32,6 +32,8 @@ const baselineFlag = process.argv.includes("--baseline")
 const requestedTarget = process.env.OPENCODE_TARGET
 const skipInstall = process.argv.includes("--skip-install")
 const skipWebUi = process.argv.includes("--skip-web-ui")
+// LingxiCode 新增：已有的网页界面编译结果有效时，跳过编译
+const reuseWebUi = process.argv.includes("--reuse-web-ui")
 const solidPlugin = createSolidTransformPlugin()
 const highlights = Script.preview ? undefined : embed(process.env.OPENCODE_RELEASE_NOTES)
 const releaseAssets = new Map<string, Promise<Map<string, string>>>()
@@ -73,7 +75,12 @@ if (!targets.length) throw new Error(`Unknown build target: ${requestedTarget}`)
 if (!skipInstall)
   await $`bun install --os="*" --cpu="*" --libc="*" @opentui/core@${pkg.dependencies["@opentui/core"]} @opencode/pty@${pkg.dependencies["@opencode/pty"]}`
 const appArchive = path.join(dir, ".cache", "bun-app-archive.bin")
-await Bun.write(appArchive, await buildAppArchive(Script.channel, Script.version, { skipBuild: skipWebUi }))
+// LingxiCode：把压缩结果的存放位置传进去，网页界面的内容没有变化时会使用已有的压缩结果
+await buildAppArchive(Script.channel, Script.version, {
+  skipBuild: skipWebUi,
+  reuseBuild: reuseWebUi,
+  archivePath: appArchive,
+})
 const appAssetsPlugin: BunPlugin = {
   name: "opencode-app-assets",
   setup(build) {
@@ -165,12 +172,9 @@ export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sh
       }))
     },
   }
-  // The machine link's Iroh binding: this target's native package is embedded, and a target with none (Intel Macs)
-  // gets `undefined`, which the server takes as Iroh being unavailable.
-  const irohPackage =
-    item.os === "darwin" && item.arch === "x64"
-      ? undefined
-      : `@number0/iroh-${item.os}-${item.arch}${item.os === "linux" ? `-${item.abi === "musl" ? "musl" : "gnu"}` : item.os === "win32" ? "-msvc" : ""}`
+  // LingxiCode：不嵌入机器互联（Iroh）组件，所有平台都按“没有此组件”处理。
+  // 上游原来的写法是：除 macOS x64 之外的平台，都嵌入对应平台的 @number0/iroh-* 原生包。
+  const irohPackage: string | undefined = undefined
   const irohBindingPlugin: BunPlugin = {
     name: "iroh-binding",
     setup(build) {

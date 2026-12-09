@@ -111,7 +111,7 @@ export function RejectField(props: {
       minHeight={1}
       maxHeight={3}
       wrapMode="word"
-      placeholder="Tell OpenCode what to do differently"
+      placeholder="告诉 LingxiCode 应该怎么做"
       placeholderColor={props.theme.muted}
       textColor={props.theme.formfieldText}
       focusedTextColor={props.theme.formfieldFocusedText}
@@ -176,14 +176,14 @@ export function RunPermissionBody(props: {
   const inlineControls = () => controlsWidth() + stringWidth(hint()) + 1 <= width() - (compact() ? 0 : 5)
   const title = createMemo(() => {
     if (stage() === "always") {
-      return "Always allow"
+      return "始终允许"
     }
 
     if (stage() === "reject") {
-      return width() < 24 ? "Reject" : "Reject permission"
+      return width() < 24 ? "拒绝" : "拒绝权限"
     }
 
-    return width() < 24 ? "Permission" : "Permission required"
+    return width() < 24 ? "权限" : "需要权限"
   })
 
   createEffect(() => {
@@ -323,7 +323,7 @@ export function RunPermissionBody(props: {
           {title()}
         </text>
         <Show when={!compact() && stage() === "reject"}>
-          <text fg={props.theme.muted}>Tell OpenCode what to do differently</text>
+          <text fg={props.theme.muted}>告诉 LingxiCode 应该怎么做</text>
         </Show>
       </box>
 

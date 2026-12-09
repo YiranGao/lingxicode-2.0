@@ -75,6 +75,8 @@ import { Composer } from "./composer"
 import { busyCounts, busyTab } from "./composer/tabs"
 import { filetype } from "../../util/filetype"
 import parsers from "../../parsers-config"
+// LingxiCode：离线环境下把解析器清单中的网络地址替换为部署包中的本地文件路径
+import { resolveOfflineParsers } from "../../util/offline-parsers"
 import { errorMessage } from "../../util/error"
 import { useToast } from "../../ui/toast"
 import stripAnsi from "strip-ansi"
@@ -136,7 +138,7 @@ import { FindBar, FindText, useFindHighlight } from "./find-view"
 export { InlineToolRow } from "./message-parts"
 export { toolDisplay } from "./message-parts"
 
-addDefaultParsers(parsers.parsers)
+addDefaultParsers(resolveOfflineParsers(parsers.parsers))
 
 // Exclude temporary bottom space when measuring the real transcript height.
 const NAVIGATION_SLACK_ID = "session-navigation-slack"
