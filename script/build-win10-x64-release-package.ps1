@@ -225,24 +225,20 @@ Write-StepDone
 Write-Step "Build CLI binary (Bun.compile)"
 
 $ExePath = Join-Path $BuildDir "dist\cli-windows-x64\bin\opencode.exe"
-$ExZipPath = Join-Path $BuildDir "dist\cli-windows-x64\bin\opencode.zip"
 $binaryBin = Join-Path $BuildDir "dist\cli-windows-x64\bin"
 
 if (-not (Test-Path $ExePath)) {
-    # exe 不存在时，优先从入库的分卷合并出 opencode.zip（git 单文件限 100MB，库里存的是分卷）
-    if (-not (Test-Path $ExZipPath)) {
-        $exParts = Get-ChildItem $binaryBin -Filter "opencode.zip.part-*" -ErrorAction SilentlyContinue | Sort-Object Name
-        if ($exParts.Count -gt 0) {
-            Write-Info "Merging opencode.zip from its parts..."
-            $srcList = ($exParts | ForEach-Object { $_.FullName }) -join "+"
-            cmd /c copy /b "$srcList" "$ExZipPath" | Out-Null
-        }
+    # exe 不存在时，从入库的分卷合并恢复（git 单文件限 100MB，库里存的是 exe 的分卷）
+    $exParts = Get-ChildItem $binaryBin -Filter "opencode.exe.part-*" -ErrorAction SilentlyContinue | Sort-Object Name
+    if ($exParts.Count -gt 0) {
+        Write-Info "Merging opencode.exe from its parts..."
+        $srcList = ($exParts | ForEach-Object { $_.FullName }) -join "+"
+        cmd /c copy /b "$srcList" "$ExePath" | Out-Null
     }
-    if (-not (Test-Path $ExZipPath)) {
-        Write-Fail "opencode.exe and opencode.zip not found: $ExZipPath"
+    if (-not (Test-Path $ExePath)) {
+        Write-Fail "opencode.exe not found (and no parts to restore from): $ExePath"
         exit 1
     }
-    Expand-Archive -Path $ExZipPath -DestinationPath $binaryBin -Force
 }
 
 if (Test-Path $ExePath) {
@@ -260,16 +256,10 @@ if (Test-Path $ExePath) {
 }
 Write-StepDone
 
-# 生成 opencode.zip 存档并切分卷（git 单文件限 100MB；exe 本体不入库，部署脚本可由分卷恢复）
+# 直接对 opencode.exe 切分卷（git 单文件限 100MB；exe 本体不入库，打包脚本可由分卷恢复）
 if (Test-Path $ExePath) {
-    $ExZipPath = Join-Path $BuildDir "dist\cli-windows-x64\bin\opencode.zip"
-    Write-Info "Creating opencode.zip archive (takes a few minutes)..."
-    if (Test-Path $ExZipPath) { Remove-Item $ExZipPath -Force }
-    Compress-Archive -Path $ExePath -DestinationPath $ExZipPath -CompressionLevel Optimal
-    Write-FileEntry "opencode.zip" (Get-Item $ExZipPath).Length
-    Write-Info "Splitting opencode.zip into parts..."
-    Split-File $ExZipPath | ForEach-Object { Write-FileEntry $_.Name $_.Size }
-    Remove-Item $ExZipPath -Force
+    Write-Info "Splitting opencode.exe into parts..."
+    Split-File $ExePath | ForEach-Object { Write-FileEntry $_.Name $_.Size }
 }
 if ($script:BuildErrors.Count -gt 0) {
     Write-Host ""
