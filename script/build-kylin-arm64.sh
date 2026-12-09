@@ -106,8 +106,8 @@ fetch_bun_package() {
     local work tarball integrity actual
     work="$(mktemp -d /tmp/bun-install-XXXXXX)"
     curl -fsS --max-time 60 "$NPM_REGISTRY/$package/$version" -o "$work/meta.json"
-    tarball="$(grep -o '"tarball":"[^"]*"' "$work/meta.json" | head -1 | cut -d'"' -f4)"
-    integrity="$(grep -o '"integrity":"[^"]*"' "$work/meta.json" | head -1 | cut -d'"' -f4)"
+    tarball="$(grep -o '"tarball":"[^"]*"' "$work/meta.json" | head -1 | cut -d'"' -f4 || true)"
+    integrity="$(grep -o '"integrity":"[^"]*"' "$work/meta.json" | head -1 | cut -d'"' -f4 || true)"
     curl -fsSL --max-time 900 "$tarball" -o "$work/pkg.tgz"
     actual="sha512-$(openssl dgst -sha512 -binary "$work/pkg.tgz" | base64 -w0)"
     if [ "$actual" != "$integrity" ]; then
@@ -210,9 +210,11 @@ else
 fi
 
 # 检查 ARM64 的原生组件是否就位（麒麟使用 glibc，这里检查的是 glibc 版本的完整包名）
+# 用文件名通配来查找。这里不用“列出目录再搜索”的写法：搜索一找到结果就会退出，
+# 列出目录的命令可能因此被中断，在本脚本启用的严格模式下会被误判为没有找到。
 ARM64_NATIVE_OK=true
 for package in "@opencode+pty-linux-arm64-gnu@" "@parcel+watcher-linux-arm64-glibc@" "@lydell+node-pty-linux-arm64@" "@opentui+core-linux-arm64@"; do
-    if ! ls node_modules/.bun | grep -q "^${package}"; then
+    if ! compgen -G "node_modules/.bun/${package}*" > /dev/null; then
         ARM64_NATIVE_OK=false
         dim "  缺少原生组件: ${package//@/}"
     fi
@@ -230,12 +232,14 @@ if ! [ -f "$BUN_BASE" ]; then
     info "  没有找到交叉编译基底，从国内镜像获取..."
     fetch_bun_package "$BASE_BUN_PACKAGE" "$REQUIRED_BUN_VERSION" "$BUN_BASE"
 fi
-if file -b "$BUN_BASE" | grep -q "ARM aarch64"; then
-    ok "  交叉编译基底: $BUN_BASE_NAME"
-else
-    err "  交叉编译基底的架构不正确: $(file -b "$BUN_BASE" | cut -c1-60)"
-    exit 1
-fi
+BUN_BASE_TYPE=$(file -b "$BUN_BASE")
+case "$BUN_BASE_TYPE" in
+    *"ARM aarch64"*) ok "  交叉编译基底: $BUN_BASE_NAME" ;;
+    *)
+        err "  交叉编译基底的架构不正确: ${BUN_BASE_TYPE:0:60}"
+        exit 1
+        ;;
+esac
 
 # ============================================================
 # 步骤 4: 解析器
@@ -299,12 +303,13 @@ fi
 BINARY_FILE=$(file -b "$BINARY_PATH")
 BINARY_SIZE=$(du -h "$BINARY_PATH" | cut -f1)
 
-if echo "$BINARY_FILE" | grep -q "ARM aarch64"; then
-    ok "  编译成功: ARM aarch64, $BINARY_SIZE"
-else
-    err "  编译产物架构异常: $BINARY_FILE"
-    exit 1
-fi
+case "$BINARY_FILE" in
+    *"ARM aarch64"*) ok "  编译成功: ARM aarch64, $BINARY_SIZE" ;;
+    *)
+        err "  编译产物架构异常: $BINARY_FILE"
+        exit 1
+        ;;
+esac
 
 # 记录编译信息
 cat > "packages/cli/dist/$BUILD_TARGET/build-info.json" << BIEOF
