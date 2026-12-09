@@ -118,7 +118,7 @@ function Write-AsciiFile {
 }
 
 function Split-File {
-    param([string]$Path, [long]$PartSize = 99614720)  # 95 MB，低于 GitHub 100 MB 单文件限制
+    param([string]$Path, [long]$PartSize = 103809024)  # 每卷 99 MB，低于 GitHub 100 MB 单文件限制
     $origName = Split-Path $Path -Leaf
     $dir = Split-Path $Path -Parent
     $total = (Get-Item $Path).Length
@@ -239,6 +239,25 @@ if (-not (Test-Path $ExePath)) {
         Write-Fail "opencode.exe not found (and no parts to restore from): $ExePath"
         exit 1
     }
+}
+
+# 校验 exe 完整性（依据构建脚本或手动分卷脚本生成的 opencode.exe.sha256 清单）
+$shaListPath = Join-Path $binaryBin "opencode.exe.sha256"
+if (Test-Path $shaListPath) {
+    $exeLine = (Get-Content $shaListPath) | Where-Object { $_.TrimEnd() -match "  opencode\.exe$" } | Select-Object -First 1
+    if ($exeLine) {
+        $expected = $exeLine.TrimEnd() -replace "\s+opencode\.exe$", ""
+        $actual = Get-SHA256 $ExePath
+        if ($actual -ne $expected) {
+            Write-Fail "opencode.exe 完整性校验失败（期望 $expected，实际 $actual）。分卷可能损坏或不匹配。"
+            exit 1
+        }
+        Write-Ok "opencode.exe 完整性校验通过"
+    } else {
+        Write-Warn "opencode.exe.sha256 中未找到 opencode.exe 的校验行，跳过完整性校验"
+    }
+} else {
+    Write-Warn "未找到 opencode.exe.sha256，跳过 exe 完整性校验"
 }
 
 if (Test-Path $ExePath) {

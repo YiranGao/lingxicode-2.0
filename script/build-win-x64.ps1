@@ -261,6 +261,28 @@ if (Test-Path $ParsersCacheDir) {
 }
 Write-StepDone
 
+function Split-File {
+    param([string]$Path, [long]$PartSize = 103809024)  # 每卷 99 MB，低于 GitHub 100 MB 单文件限制
+    $origName = Split-Path $Path -Leaf
+    $dir = Split-Path $Path -Parent
+    $total = (Get-Item $Path).Length
+    $parts = [math]::Ceiling($total / $PartSize)
+    $results = @()
+    $stream = [System.IO.File]::OpenRead($Path)
+    try {
+        $buf = New-Object byte[] $PartSize
+        for ($i = 1; $i -le $parts; $i++) {
+            $read = $stream.Read($buf, 0, $PartSize)
+            $name = "{0}.part-{1:D3}" -f $origName, $i
+            $full = Join-Path $dir $name
+            $out = [System.IO.File]::Create($full)
+            try { $out.Write($buf, 0, $read) } finally { $out.Close() }
+            $results += [pscustomobject]@{ Name = $name; Size = $read; Sha256 = (Get-SHA256 $full) }
+        }
+    } finally { $stream.Close() }
+    return $results
+}
+
 # --- Step 4: 构建 CLI 二进制 ---
 Write-Step "构建 CLI 二进制（Bun.compile）"
 
@@ -314,6 +336,19 @@ if (Test-Path $ExePath) {
     } else {
         Write-Warn "冒烟测试失败（退出码: $LASTEXITCODE）"
     }
+
+    # 切分 exe 为分卷并生成校验清单（exe 本体不入库，分卷入库；
+    # 打包脚本在 exe 缺失时据分卷恢复，并据清单核对 exe 完整性）
+    $binDir = Split-Path $ExePath -Parent
+    $origName = Split-Path $ExePath -Leaf
+    Get-ChildItem $binDir -Filter "opencode.exe.part-*" -ErrorAction SilentlyContinue |
+        Remove-Item -Force
+    $results = Split-File $ExePath
+    $results | ForEach-Object { Write-FileEntry $_.Name $_.Size }
+    $exeSha = Get-SHA256 $ExePath
+    $checksumLines = @("$exeSha  $origName") + ($results | ForEach-Object { "$($_.Sha256)  $($_.Name)" })
+    [System.IO.File]::WriteAllText((Join-Path $binDir "opencode.exe.sha256"), ($checksumLines -join "`r`n"))
+    Write-Ok "分卷与校验清单已生成（opencode.exe.sha256）"
 }
 Write-StepDone
 
