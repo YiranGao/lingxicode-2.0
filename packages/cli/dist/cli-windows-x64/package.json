@@ -1,0 +1,15 @@
+{
+  "name": "@opencode/cli-windows-x64",
+  "version": "2.4.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anomalyco/opencode.git"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ]
+}

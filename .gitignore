@@ -34,7 +34,9 @@ RELEASE_REVIEW.md
 logs/
 *.bun-build
 tsconfig.tsbuildinfo
-/artifacts/
+
+# 打包脚本每次重建的组装目录，不入库（其压缩产物在 artifacts/*/release/ 下入库）
+dist-offline/
 
 # Legal drafts pending review are kept outside the repository; never copy them in.
 legal-drafts-private/
