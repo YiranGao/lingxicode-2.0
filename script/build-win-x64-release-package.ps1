@@ -21,7 +21,7 @@
     Skip ZIP compression step
 
 .EXAMPLE
-    .\script\build-win10-x64-release-package.ps1
+    .\script\build-win-x64-release-package.ps1
 #>
 
 param(
