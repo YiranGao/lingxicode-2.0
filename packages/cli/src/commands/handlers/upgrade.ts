@@ -12,6 +12,10 @@ export default Runtime.handler(
   Effect.fn("cli.upgrade")(
     function* (input) {
       intro("Upgrade")
+      // LingxiCode：企业内网离线版不联网升级，新版本由管理员统一分发。
+      outro("LingxiCode 企业版由管理员统一升级，请联系管理员获取新版本。")
+      return
+      /* 上游原有的升级流程需要联网，LingxiCode 不使用，保留在此备查：
       const updater = yield* Updater.Service
       const method = Option.getOrUndefined(input.method) ?? (yield* updater.method())
       if (!method)
@@ -37,6 +41,7 @@ export default Runtime.handler(
         Effect.tapCause(() => Effect.sync(() => progress.stop("Upgrade failed", 1))),
       )
       outro("Done")
+      */
     },
     (effect) =>
       handlePromptErrors(
