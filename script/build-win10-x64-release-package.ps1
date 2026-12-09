@@ -340,11 +340,6 @@ if ($SkipZip) {
         Compress-Archive -Path "$OutputDir\*" -DestinationPath $ZipPath -CompressionLevel Optimal
         $zipSize = (Get-Item $ZipPath).Length
         Write-FileEntry $ZipName $zipSize
-        $script:zipSha = Get-SHA256 $ZipPath
-        # 切分卷（git 单文件限 100MB）；切卷后删除原 zip，部署时先合并再解压
-        $script:zipParts = Split-File $ZipPath
-        foreach ($p in $script:zipParts) { Write-FileEntry $p.Name $p.Size }
-        Remove-Item $ZipPath -Force
     } catch {
         Write-Fail "ZIP compression failed: $_"
         $zipSize = 0
@@ -366,18 +361,14 @@ $manifest = @{
 }
 
 # Collect file info
-if ($zipSize -gt 0 -and $script:zipSha) {
-    # 原包已切卷；整包校验值供部署者合并分卷后核对，各卷校验值用于核对卷本身
+if ($zipSize -gt 0 -and (Test-Path $ZipPath)) {
+    $zipSha = Get-SHA256 $ZipPath
     $manifest.files[$ZipName] = @{
         size = $zipSize
-        sha256 = $script:zipSha
+        sha256 = $zipSha
     }
-    $manifest.checksums[$ZipName] = $script:zipSha
-    Write-Ok "SHA256($ZipName): $script:zipSha"
-    foreach ($p in $script:zipParts) {
-        $manifest.files[$p.Name] = @{ size = $p.Size; sha256 = $p.Sha256 }
-        $manifest.checksums[$p.Name] = $p.Sha256
-    }
+    $manifest.checksums[$ZipName] = $zipSha
+    Write-Ok "SHA256($ZipName): $zipSha"
 }
 
 # Parser count
@@ -426,9 +417,7 @@ if ($zipSize -gt 0) {
 Write-Host ""
 
 Write-Host "  Target deployment:" -ForegroundColor Cyan
-Write-Host "  1. If delivered as .part files, merge first (works in both CMD and PowerShell):"
-Write-Host "     cmd /c copy /b `"$ZipName.part-001+$ZipName.part-002`" `"$ZipName`""
-Write-Host "  2. Expand-Archive -Path `"$ZipName`" -DestinationPath <dir>"
+Write-Host "  Expand-Archive -Path `"$ZipName`" "
 Write-Host ""
 
 if ($script:BuildErrors.Count -gt 0) {
