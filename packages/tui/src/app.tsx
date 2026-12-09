@@ -509,7 +509,8 @@ function App() {
   const event = useEvent()
   const client = useClient()
   const toast = useToast()
-  const updater = useUpdateNotification()
+  // LingxiCode：命令面板中的更新入口已经移除，这里不再保存返回值。订阅本身保留，行为与原来一致
+  useUpdateNotification()
   const theme = useTheme()
   const { mode, supports, setMode, locked, lock, unlock, afterPaint } = useThemes()
   const data = useData()

@@ -59,10 +59,21 @@ async function readRecord(file: string): Promise<ArchiveRecord | undefined> {
   return
 }
 
+type Options = { skipBuild?: boolean; reuseBuild?: boolean; archivePath?: string }
+
+// 两种调用方式：
+// - 传入 archivePath：压缩结果写入这个位置，内容没有变化时直接使用已有的压缩结果，不返回数据
+// - 不传入 archivePath：每次都编译并压缩，返回压缩结果，与上游的行为一致
 export async function buildAppArchive(
   channel: string,
   version: string,
-  options?: { skipBuild?: boolean; reuseBuild?: boolean; archivePath?: string },
+  options: Options & { archivePath: string },
+): Promise<undefined>
+export async function buildAppArchive(channel: string, version: string, options?: Options): Promise<Uint8Array>
+export async function buildAppArchive(
+  channel: string,
+  version: string,
+  options?: Options,
 ): Promise<Uint8Array | undefined> {
   if (options?.skipBuild) {
     const empty = AppArchive.encode([])

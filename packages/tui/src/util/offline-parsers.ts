@@ -115,26 +115,28 @@ export interface ParserConfig {
  *
  * 仅替换存在的本地文件，不存在的保持原始 URL 不变。
  * 此函数是幂等的，多次调用结果一致。
+ *
+ * 与 1.18.18 的差别：参数和返回值改用泛型。2.4.3 的解析器清单带有更具体的类型，
+ * 其中有些条目的 queries 属性是可选的，不能套用宽泛的 ParserConfig 类型。
+ * 用泛型保留清单原有的类型，输出与输入的元素类型相同，调用方不需要再做类型转换。
  */
-export function resolveOfflineParsers(parsers: ParserConfig[]): ParserConfig[] {
+export function resolveOfflineParsers<T extends Pick<ParserConfig, "filetype" | "wasm">>(parsers: T[]): T[] {
   const parsersDir = getParsersDir()
   if (!parsersDir) return parsers
 
   return parsers.map((parser) => {
     const localWasm = resolveParserUrl(parser.wasm, parser.filetype, "wasm")
-    const localQueries = parser.queries
+    const queries = (parser as { queries?: Record<string, readonly string[] | undefined> }).queries
+    const localQueries = queries
       ? Object.fromEntries(
-          Object.entries(parser.queries).map(([queryType, urls]) => [
+          Object.entries(queries).map(([queryType, urls]) => [
             queryType,
-            urls.map((url) => resolveParserUrl(url, parser.filetype, queryType)),
+            urls?.map((url) => resolveParserUrl(url, parser.filetype, queryType)),
           ]),
         )
       : undefined
 
-    return {
-      ...parser,
-      wasm: localWasm,
-      queries: localQueries,
-    }
+    // 只改写了 wasm 和 queries 两个字段，其余字段与输入相同，所以结果仍然是 T 类型
+    return { ...parser, wasm: localWasm, queries: localQueries } as T
   })
 }
