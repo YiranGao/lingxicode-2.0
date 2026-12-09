@@ -426,7 +426,8 @@ if ($zipSize -gt 0) {
 Write-Host ""
 
 Write-Host "  Target deployment:" -ForegroundColor Cyan
-Write-Host "  1. If delivered as .part files, merge first:  copy /b `"$ZipName.part-001+$ZipName.part-002`" `"$ZipName`""
+Write-Host "  1. If delivered as .part files, merge first (works in both CMD and PowerShell):"
+Write-Host "     cmd /c copy /b `"$ZipName.part-001+$ZipName.part-002`" `"$ZipName`""
 Write-Host "  2. Expand-Archive -Path `"$ZipName`" -DestinationPath <dir>"
 Write-Host ""
 
