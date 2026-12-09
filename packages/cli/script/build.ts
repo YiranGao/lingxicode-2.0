@@ -165,12 +165,9 @@ export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sh
       }))
     },
   }
-  // The machine link's Iroh binding: this target's native package is embedded, and a target with none (Intel Macs)
-  // gets `undefined`, which the server takes as Iroh being unavailable.
-  const irohPackage =
-    item.os === "darwin" && item.arch === "x64"
-      ? undefined
-      : `@number0/iroh-${item.os}-${item.arch}${item.os === "linux" ? `-${item.abi === "musl" ? "musl" : "gnu"}` : item.os === "win32" ? "-msvc" : ""}`
+  // LingxiCode：不嵌入机器互联（Iroh）组件，所有平台都按“没有此组件”处理。
+  // 上游原来的写法是：除 macOS x64 之外的平台，都嵌入对应平台的 @number0/iroh-* 原生包。
+  const irohPackage: string | undefined = undefined
   const irohBindingPlugin: BunPlugin = {
     name: "iroh-binding",
     setup(build) {
