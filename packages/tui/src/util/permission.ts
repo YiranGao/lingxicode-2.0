@@ -154,17 +154,17 @@ function wildcardDirectory(value: string) {
 export function permissionAlwaysLines(input: { action: string; save?: ReadonlyArray<string> }): string[] {
   const save = input.save ?? []
   if (save.length === 1 && save[0] === "*") {
-    return [`This will always allow ${input.action} for this project.`]
+    return [`这将允许在本项目中始终执行 ${input.action}。`]
   }
-  return ["This will always allow the following patterns for this project.", ...save.map((item) => `- ${item}`)]
+  return ["这将允许在本项目中始终使用以下匹配模式：", ...save.map((item) => `- ${item}`)]
 }
 
 export function permissionOptionLabel(option: "once" | "always" | "reject" | "confirm" | "cancel") {
-  if (option === "once") return "Allow once"
-  if (option === "always") return "Always allow"
-  if (option === "reject") return "Reject"
-  if (option === "confirm") return "Confirm"
-  return "Cancel"
+  if (option === "once") return "仅此一次"
+  if (option === "always") return "始终允许"
+  if (option === "reject") return "拒绝"
+  if (option === "confirm") return "确认"
+  return "取消"
 }
 
 function normalizeInput(action: string, value: unknown): Dict {

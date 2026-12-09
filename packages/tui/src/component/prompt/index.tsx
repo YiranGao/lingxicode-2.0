@@ -1037,10 +1037,10 @@ export function Prompt(props: PromptProps) {
       target: inputTarget,
       enabled: inputTarget() !== undefined && !disabled() && store.mode === "shell",
       commands: [
-        { bind: "escape", title: "Exit shell mode", group: "Prompt", run: () => setStore("mode", "normal") },
+        { bind: "escape", title: "退出 Shell 模式", group: "Prompt", run: () => setStore("mode", "normal") },
         {
           bind: "ctrl+c",
-          title: "Exit shell mode",
+          title: "退出 Shell 模式",
           group: "Prompt",
           enabled: () => store.prompt.text === "",
           run: () => setStore("mode", "normal"),
@@ -1057,7 +1057,7 @@ export function Prompt(props: PromptProps) {
         return inputTarget() !== undefined && !disabled() && store.mode === "shell" && input?.visualCursor.offset === 0
       })(),
       commands: [
-        { bind: "backspace", title: "Exit shell mode", group: "Prompt", run: () => setStore("mode", "normal") },
+        { bind: "backspace", title: "退出 Shell 模式", group: "Prompt", run: () => setStore("mode", "normal") },
       ],
     }
   })
@@ -1674,10 +1674,10 @@ export function Prompt(props: PromptProps) {
     const value = (() => {
       if (store.mode === "shell") {
         if (!shell().length) return undefined
-        return `Run a command… "${shell()[store.placeholder % shell().length]}"`
+        return `输入 shell 命令… "${shell()[store.placeholder % shell().length]}"`
       }
       if (!list().length) return undefined
-      return `Ask anything… "${list()[store.placeholder % list().length]}"`
+      return `随便问点什么… "${list()[store.placeholder % list().length]}"`
     })()
     if (!value) return undefined
     const width = dimensions().width < 44 ? dimensions().width - 5 : Math.min(75, dimensions().width - 4) - 5
