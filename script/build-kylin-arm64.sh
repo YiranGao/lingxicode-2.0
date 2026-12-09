@@ -202,12 +202,12 @@ else
     dim "  依赖已存在（如需重新安装使用 --full）"
 fi
 
-# 检查 ARM64 的原生组件是否就位
+# 检查 ARM64 的原生组件是否就位（麒麟使用 glibc，这里检查的是 glibc 版本的完整包名）
 ARM64_NATIVE_OK=true
-for package in "@opencode+pty-linux-arm64" "@parcel+watcher-linux-arm64" "@lydell+node-pty-linux-arm64" "@opentui+core-linux-arm64"; do
-    if ! ls node_modules/.bun | grep -q "^${package}@"; then
+for package in "@opencode+pty-linux-arm64-gnu@" "@parcel+watcher-linux-arm64-glibc@" "@lydell+node-pty-linux-arm64@" "@opentui+core-linux-arm64@"; do
+    if ! ls node_modules/.bun | grep -q "^${package}"; then
         ARM64_NATIVE_OK=false
-        dim "  缺少原生组件: ${package//+//}"
+        dim "  缺少原生组件: ${package//@/}"
     fi
 done
 if [ "$ARM64_NATIVE_OK" = true ]; then
