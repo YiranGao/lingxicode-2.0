@@ -36,8 +36,8 @@ logs/
 tsconfig.tsbuildinfo
 
 # 打包脚本每次重建的组装目录，不入库（其压缩产物在 artifacts/*/release/ 下入库）
-dist-offline/
-dist-offline-kylin-arm64/
+# 各平台的组装目录都以 dist-offline 开头，例如 dist-offline、dist-offline-kylin-arm64
+dist-offline*/
 
 # Legal drafts pending review are kept outside the repository; never copy them in.
 legal-drafts-private/

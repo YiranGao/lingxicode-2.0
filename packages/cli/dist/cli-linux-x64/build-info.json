@@ -1,0 +1,14 @@
+{
+  "version": "2.4.3",
+  "commit": "45fe8ac4f95bb73f005b61c0e4d21a148aad159d",
+  "buildTarget": "cli-linux-x64",
+  "buildMode": "incremental",
+  "buildDate": "2026-12-10T06:16:45Z",
+  "bunVersion": "1.4.4",
+  "bunBase": "bun-linux-x64",
+  "bunBaseSha256": "10702245766b225e70bbf6235fd6b47214fd94b4760d00ffaed8ab0df57ac235",
+  "binarySha256": "5c9ff26789407baa74bf995a9dc978693f5bb1c1c7671d0b6a5a4d95ee807160",
+  "binarySize": "244M",
+  "platform": "linux-x64-glibc",
+  "targetOS": "Kylin V10 SP1"
+}
