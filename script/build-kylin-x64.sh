@@ -142,14 +142,15 @@ export PATH="$HOME/.bun/bin:$PATH"
 
 # 同步 Windows 侧的最新提交
 # WSL2 中的工程只用于构建。构建脚本每次运行时会清空输出目录，连带删除其中已入库的文件，
-# 所以这里让工作区与 Windows 侧的 dev 分支保持一致，本地的改动会被覆盖。
+# 所以这里让工作区与 Windows 仓库的同一分支保持一致（取当前所在的分支），本地的改动会被覆盖。
 cd "$PROJECT_DIR"
 if [ "$SYNC_SOURCE" = true ]; then
     if git rev-parse --git-dir >/dev/null 2>&1; then
         BEFORE=$(git rev-parse HEAD 2>/dev/null || echo "")
-        if git fetch origin dev > /dev/null 2>&1 && git reset --hard origin/dev > /dev/null 2>&1; then
+        BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
+        if [ -n "$BRANCH" ] && git fetch origin "$BRANCH" > /dev/null 2>&1 && git reset --hard "origin/$BRANCH" > /dev/null 2>&1; then
             AFTER=$(git rev-parse HEAD)
-            dim "  已与 Windows 侧的 dev 分支保持一致（${AFTER:0:8}）"
+            dim "  已与 Windows 仓库的 $BRANCH 分支保持一致（${AFTER:0:8}）"
             # 提交发生变化时，本脚本自身也可能被更新了。重新加载脚本后再继续，
             # 避免脚本在执行过程中被改写而导致后面的内容错乱。
             if [ "$BEFORE" != "$AFTER" ]; then
