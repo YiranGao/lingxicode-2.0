@@ -277,7 +277,8 @@ async function compileExecutable(item: (typeof allTargets)[number]) {
   ]
     .filter(Boolean)
     .join("-")
-  const cache = path.join(outdir, ".bun", release)
+  // LingxiCode：缓存放在输出目录之外，避免每次构建开始时被连同输出目录一起删除。
+  const cache = path.resolve(import.meta.dirname, "../../../offline-cache/bun", release)
   const executable = path.join(cache, name, item.os === "win32" ? "bun.exe" : "bun")
   if (await Bun.file(executable).exists()) return executable
 
