@@ -29,6 +29,8 @@ packages/httpapi-codegen/test/generated/*.ts text eol=lf
 # The site tests compare source text and humans.txt byte for byte, so Windows checkouts keep LF.
 services/site/** text=auto eol=lf
 
-# LingxiCode：麒麟部署包里在 Linux 上使用的文本文件必须保持 Linux 换行，否则启动脚本无法执行。
+# LingxiCode：麒麟与 macOS 部署包里在类 Unix 系统上使用的文本文件必须保持 Linux 换行，否则启动脚本无法执行。
 artifacts/kylin-*/attached/*.sh text eol=lf
 artifacts/kylin-*/attached/README.txt text eol=lf
+artifacts/macos-*/attached/*.sh text eol=lf
+artifacts/macos-*/attached/README.txt text eol=lf
