@@ -1,0 +1,14 @@
+{
+  "version": "2.4.3",
+  "commit": "b0bbf5fdaa11cf4138bae96d7a83fdcd0ff745cd",
+  "buildTarget": "cli-darwin-arm64",
+  "buildMode": "incremental",
+  "buildDate": "2026-12-14T07:51:02Z",
+  "bunVersion": "1.4.4",
+  "bunBase": "bun-darwin-aarch64",
+  "bunBaseSha256": "0a2237cdcfa0d16ef501d9acca9f0026309ef348bea7393a64e8d1e3609565cc",
+  "binarySha256": "74d0bd9bc3e355194b671bad2a785a405fbb2d25b303a3db967028825d328b1d",
+  "binarySize": "220M",
+  "platform": "darwin-arm64",
+  "targetOS": "macOS (Apple Silicon)"
+}
