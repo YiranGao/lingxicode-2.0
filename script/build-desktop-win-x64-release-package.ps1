@@ -65,8 +65,8 @@ function Get-Sha256 {
 # ============================================================
 
 $Root = Split-Path -Parent $PSScriptRoot
-$BuildScript = Join-Path $PSScriptRoot "build-desktop-win-x64.ps1"
 $CliBinDir = Join-Path $Root "packages\cli\dist\cli-windows-x64\bin"
+$AttachedDir = Join-Path $Root "artifacts\desktop-win-x64\attached"
 $ReleaseDir = Join-Path $Root "artifacts\desktop-win-x64\release"
 
 # 构建脚本生成的应用目录
@@ -111,6 +111,23 @@ Write-Info "应用目录：$PackedDir"
 # ============================================================
 
 Write-Step "步骤 2：检查应用目录的结构"
+
+# 应用被运行过之后，命令行程序会在配置目录中生成一些文件，例如保存后台服务访问密码的 service.json。
+# 这些文件只对运行过的那台电脑有意义，不应该进入部署包。
+# 这里把应用目录中的配置目录恢复为只包含部署素材中的文件。
+$expectedConfigFiles = @(Get-ChildItem (Join-Path $AttachedDir "config") -Recurse -File | ForEach-Object { $_.FullName.Substring($AttachedDir.Length + 1) })
+$configDirectory = Join-Path $PackedDir "config"
+foreach ($file in @(Get-ChildItem $configDirectory -Recurse -File)) {
+    $relative = $file.FullName.Substring($PackedDir.Length + 1)
+    if ($expectedConfigFiles -notcontains $relative) {
+        Remove-Item $file.FullName -Force
+        Write-Info "已从应用目录中删除运行时生成的文件：$relative"
+    }
+}
+# 删除因此变空的子目录
+@(Get-ChildItem $configDirectory -Recurse -Directory) | Sort-Object { $_.FullName.Length } -Descending | ForEach-Object {
+    if (@(Get-ChildItem $_.FullName -Recurse -File).Count -eq 0) { Remove-Item $_.FullName -Force }
+}
 
 $requiredFiles = @(
     "LingxiCode.exe",
