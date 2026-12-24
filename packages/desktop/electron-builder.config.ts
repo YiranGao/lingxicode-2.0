@@ -107,12 +107,30 @@ const getBase = (appId: string): Configuration => {
       "!**/node_modules/js-yaml/bin{,/**/*}",
     ],
     asarUnpack: ["**/node_modules/ffi-rs/**/*", `**/node_modules/@yuuang/ffi-rs-${binding}/**/*`],
+    // LingxiCode：企业内网离线版（Windows x64 免安装版）的部署包，除应用自身的文件外，还要放入配置目录、
+    // 说明文件、文件搜索工具和语法解析器。在这里声明后，打包的结果就是完整的部署目录：
+    //   LingxiCode.exe、config\、README.txt 位于应用根目录；resources\bin\rg.exe、resources\parsers\ 位于 resources 下。
+    // 桌面版运行时会自动使用这些位置（见 src/main/lifecycle/environment.ts）。其他平台仍按上游的方式打包。
+    ...(target.os === "win32"
+      ? {
+          extraFiles: [
+            { from: "../../artifacts/desktop-win-x64/attached/config", to: "config" },
+            { from: "../../artifacts/desktop-win-x64/attached/README.txt", to: "README.txt" },
+          ],
+        }
+      : {}),
     extraResources: [
       {
         from: "resources/",
         to: "",
         filter: ["opencode-cli", "opencode-cli.exe", "opencode-cli.version"],
       },
+      ...(target.os === "win32"
+        ? [
+            { from: "../../artifacts/desktop-win-x64/attached/bin", to: "bin" },
+            { from: "../../offline-cache/parsers", to: "parsers" },
+          ]
+        : []),
     ],
     // Electron stores cookies in plain text by default. The browser pane keeps sign-ins, so encrypt them with the OS
     // key store (Keychain, DPAPI, libsecret or kwallet). This is one-way: turning it off again loses every cookie.
