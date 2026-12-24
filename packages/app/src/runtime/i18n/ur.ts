@@ -42,15 +42,15 @@ export const dict = {
   "desktop.menu.supportForum": "معاونتی فورم",
   "desktop.menu.shareFeedback": "رائے کا اشتراک کریں",
   "desktop.menu.reportBug": "خرابی کی اطلاع دیں",
-  "desktop.menu.ariaLabel": "OpenCode مینو",
+  "desktop.menu.ariaLabel": "LingxiCode مینو",
 
   "desktop.recovery.action.relaunch": "دوبارہ چلائیں",
   "desktop.recovery.action.exportLogs": "لاگز برآمد کریں",
   "desktop.recovery.action.keepWaiting": "انتظار جاری رکھیں",
   "desktop.recovery.action.quit": "بند کریں",
-  "desktop.recovery.loadFailed": "OpenCode لوڈ نہیں ہو سکا",
-  "desktop.recovery.terminated": "OpenCode ونڈو غیر متوقع طور پر بند ہو گئی",
-  "desktop.recovery.unresponsive": "OpenCode جواب نہیں دے رہا",
+  "desktop.recovery.loadFailed": "LingxiCode لوڈ نہیں ہو سکا",
+  "desktop.recovery.terminated": "LingxiCode ونڈو غیر متوقع طور پر بند ہو گئی",
+  "desktop.recovery.unresponsive": "LingxiCode جواب نہیں دے رہا",
   "desktop.recovery.unresponsive.detail":
     "آپ ایپ کو دوبارہ چلا سکتے ہیں، لاگز کھول سکتے ہیں یا انتظار جاری رکھ سکتے ہیں۔",
   "desktop.recovery.loadFailed.detail":

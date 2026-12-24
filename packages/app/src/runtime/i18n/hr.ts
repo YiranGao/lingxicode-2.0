@@ -43,7 +43,7 @@ export const dict = {
   "desktop.menu.supportForum": "Forum za podršku",
   "desktop.menu.shareFeedback": "Pošalji povratne informacije",
   "desktop.menu.reportBug": "Prijavi pogrešku",
-  "desktop.menu.ariaLabel": "Izbornik OpenCode",
+  "desktop.menu.ariaLabel": "Izbornik LingxiCode",
   "desktop.cli.installed.title": "CLI je instaliran",
   "desktop.cli.installed.message":
     "CLI je instaliran u {{path}}\n\nPonovno pokrenite terminal kako biste mogli koristiti naredbu 'opencode2'.",
@@ -53,9 +53,9 @@ export const dict = {
   "desktop.recovery.action.exportLogs": "Izvezi zapisnike",
   "desktop.recovery.action.keepWaiting": "Nastavi čekati",
   "desktop.recovery.action.quit": "Izađi",
-  "desktop.recovery.loadFailed": "OpenCode se nije uspio učitati",
-  "desktop.recovery.terminated": "Prozor aplikacije OpenCode neočekivano je zatvoren",
-  "desktop.recovery.unresponsive": "OpenCode ne reagira",
+  "desktop.recovery.loadFailed": "LingxiCode se nije uspio učitati",
+  "desktop.recovery.terminated": "Prozor aplikacije LingxiCode neočekivano je zatvoren",
+  "desktop.recovery.unresponsive": "LingxiCode ne reagira",
   "desktop.recovery.unresponsive.detail":
     "Možete ponovno pokrenuti aplikaciju, otvoriti zapisnike ili nastaviti čekati.",
   "desktop.recovery.loadFailed.detail": "Prozor: {{window}}\nURL: {{url}}\nPogreška: {{code}} {{description}}",

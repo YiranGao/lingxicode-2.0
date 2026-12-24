@@ -42,14 +42,14 @@ export const dict = {
   "desktop.menu.supportForum": "ސަޕޯޓް ފޯރަމް",
   "desktop.menu.shareFeedback": "ޝެއާ ފީޑްބެކް",
   "desktop.menu.reportBug": "ބަގެއް ރިޕޯޓްކުރުން",
-  "desktop.menu.ariaLabel": "OpenCode މެނޫ",
+  "desktop.menu.ariaLabel": "LingxiCode މެނޫ",
   "desktop.recovery.action.relaunch": "ރީލޯންޗް ކުރުން",
   "desktop.recovery.action.exportLogs": "އެކްސްޕޯޓް ލޮގްސް",
   "desktop.recovery.action.keepWaiting": "އިންތިޒާރު ކުރަމުން ގެންދާށެވެ",
   "desktop.recovery.action.quit": "ދޫކޮށްލުން",
-  "desktop.recovery.loadFailed": "OpenCode ލޯޑް ނުކުރެވިއްޖެއެވެ",
-  "desktop.recovery.terminated": "OpenCode ވިންޑޯ ހީވެސް ނުކުރާ ގޮތަކަށް ނިމުނީއެވެ",
-  "desktop.recovery.unresponsive": "OpenCode އިން ޖަވާބެއް ނުދެއެވެ",
+  "desktop.recovery.loadFailed": "LingxiCode ލޯޑް ނުކުރެވިއްޖެއެވެ",
+  "desktop.recovery.terminated": "LingxiCode ވިންޑޯ ހީވެސް ނުކުރާ ގޮތަކަށް ނިމުނީއެވެ",
+  "desktop.recovery.unresponsive": "LingxiCode އިން ޖަވާބެއް ނުދެއެވެ",
   "desktop.recovery.unresponsive.detail":
     "އެޕް އަލުން ލޯންޗްކޮށް، ލޮގްތައް ހުޅުވައި، ނުވަތަ މަޑުކޮށްގެން ތިބެވޭނެ އެވެ.",
   "desktop.recovery.loadFailed.detail":

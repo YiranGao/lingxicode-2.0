@@ -43,7 +43,7 @@ export const dict = {
   "desktop.menu.supportForum": "Támogatási fórum",
   "desktop.menu.shareFeedback": "Visszajelzés küldése",
   "desktop.menu.reportBug": "Hiba jelentése",
-  "desktop.menu.ariaLabel": "OpenCode menü",
+  "desktop.menu.ariaLabel": "LingxiCode menü",
   "desktop.cli.installed.title": "CLI telepítve",
   "desktop.cli.installed.message":
     "A CLI telepítve ide: {{path}}\n\nIndítsa újra a terminált az 'opencode2' parancs használatához.",
@@ -53,9 +53,9 @@ export const dict = {
   "desktop.recovery.action.exportLogs": "Naplók exportálása",
   "desktop.recovery.action.keepWaiting": "Várakozás folytatása",
   "desktop.recovery.action.quit": "Kilépés",
-  "desktop.recovery.loadFailed": "Az OpenCode betöltése sikertelen",
-  "desktop.recovery.terminated": "Az OpenCode ablaka váratlanul leállt",
-  "desktop.recovery.unresponsive": "Az OpenCode nem válaszol",
+  "desktop.recovery.loadFailed": "Az LingxiCode betöltése sikertelen",
+  "desktop.recovery.terminated": "Az LingxiCode ablaka váratlanul leállt",
+  "desktop.recovery.unresponsive": "Az LingxiCode nem válaszol",
   "desktop.recovery.unresponsive.detail":
     "Újraindíthatja az alkalmazást, megnyithatja a naplókat, vagy folytathatja a várakozást.",
   "desktop.recovery.loadFailed.detail": "Ablak: {{window}}\nURL: {{url}}\nHiba: {{code}} {{description}}",
