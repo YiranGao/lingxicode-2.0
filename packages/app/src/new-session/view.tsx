@@ -39,8 +39,8 @@ import {
 } from "./workspace/checkout-machine"
 import { BaseBranchPicker } from "./workspace/selector"
 import { NewSessionBrickBreaker } from "./brick-breaker"
+import { NewSessionLingxiWordmark } from "./lingxi-wordmark"
 import { NewSessionPinBoard } from "./pin-board"
-import { NewSessionWordmark } from "./wordmark"
 import {
   createWordmarkState,
   selectBrickBreaker,
@@ -102,13 +102,9 @@ export function NewSessionView(props: {
         />
         <div class="absolute inset-x-0 top-[25.375%] flex justify-center px-6">
           <div class={NEW_SESSION_CONTENT_WIDTH}>
-            <NewSessionWordmark
-              ref={setLogo}
-              state={wordmark}
-              onEvent={dispatchWordmark}
-              play
-              sound={settings.sounds.interfaceEnabled}
-            />
+            {/* LingxiCode：显示 LingxiCode 的标志。上游在这里显示的是围绕 OpenCode 字样制作的动画字标
+                （见 wordmark.tsx，带有小角色和图钉板）。它们依赖 OpenCode 字母的形状，这里不再使用。 */}
+            <NewSessionLingxiWordmark ref={setLogo} />
             <div class="mt-8 flex flex-col gap-3">
               <div data-slot="new-session-composer" class="flex flex-col gap-1">
                 <div class="relative z-10">

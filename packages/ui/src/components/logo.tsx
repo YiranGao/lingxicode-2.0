@@ -1,6 +1,36 @@
-import { type ComponentProps } from "solid-js"
+import { type ComponentProps, createUniqueId } from "solid-js"
+
+// LingxiCode：下面三个组件显示的是 LingxiCode 的标志。上游显示的是 OpenCode 的标志，用主题颜色绘制；
+// LingxiCode 的标志使用固定的品牌渐变色。标志的源图是 packages/desktop/icons/lingxi/logo.svg。
+// 三个组件的宽高比与上游保持一致，因此使用它们的地方不需要调整大小和布局。
+
+/** LingxiCode 标志的图形部分，按 160x160 的坐标绘制。 */
+function LingxiGlyph(props: { id: string }) {
+  return (
+    <>
+      <defs>
+        <linearGradient id={props.id} x1="50%" y1="72.4531149%" x2="50.2584644%" y2="27.5468851%">
+          <stop stop-color="#C6000B" offset="0%" />
+          <stop stop-color="#CD5BE6" offset="52.8217876%" />
+          <stop stop-color="#3ED2FF" offset="100%" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M79.7252516,24.6153846 C117.457372,24.6153846 145.467253,38.4540302 145.467253,47.5978513 L145.467253,47.5978513 L145.467253,64.2032619 C145.68898,64.1936216 145.905887,64.1695209 146.127613,64.1695209 C153.791649,64.1695209 160,70.3778718 160,78.0419075 C160,85.7059432 153.786829,91.9142941 146.127613,91.9142941 C145.905887,91.9142941 145.68898,91.8901933 145.467253,91.880553 L145.467253,91.880553 L145.467253,106.471142 C145.467253,119.41806 112.280533,131.834762 81.2050371,131.834762 C50.1295415,131.834762 15.4630355,119.943456 15.4630355,108.018409 L15.4630355,108.018409 L15.4630355,91.6299053 C14.9376393,91.6877471 14.4122432,91.7263083 13.8723866,91.7263083 C6.20835091,91.7263083 0,85.5179574 0,77.8539217 C0,70.189886 6.21317106,63.9815351 13.8723866,63.9815351 C14.4122432,63.9815351 14.9424595,64.0200963 15.4630355,64.0779381 L15.4630355,64.0779381 L15.4630355,47.4773476 C15.4630355,40.8833849 38.1996746,24.6153846 79.7252516,24.6153846 Z M80.4289932,41.0376296 C51.6334277,41.0376296 32.0539857,49.9404434 32.0539857,54.514764 L32.0539857,54.514764 L32.0539857,98.3443718 L25.4552027,112.992802 L39.1637043,107.835244 C48.8377418,112.399924 66.633729,115.398056 81.4556848,115.398056 C103.387359,115.398056 129.353498,109.170425 129.353498,100.190489 L129.353498,100.190489 L129.353498,55.0739012 C129.353498,48.7305862 106.597578,41.0376296 80.4289932,41.0376296 Z M102.577574,65.1287304 C105.937218,65.1287304 108.660601,67.8521141 108.660601,71.2117575 L108.660601,71.2117575 L108.660601,85.2432089 C108.660601,88.6028522 105.937218,91.326236 102.577574,91.326236 C99.217931,91.326236 96.4945472,88.6028522 96.4945472,85.2432089 L96.4945472,85.2432089 L96.4945472,71.2117575 C96.4945472,67.8521141 99.217931,65.1287304 102.577574,65.1287304 Z M58.0586853,66.7675808 C59.6011327,65.2203132 62.0835091,65.2299535 63.6066759,66.7675808 L63.6066759,66.7675808 C65.8721456,69.0667915 69.1161053,72.3203915 71.5599205,74.7690268 C73.4590589,76.6681652 73.4590589,79.74824 71.5599205,81.6473783 L71.5599205,81.6473783 L63.5343737,89.6729251 C62.0304874,91.1768114 59.5914924,91.1768114 58.0876062,89.6729251 L58.0876062,89.6729251 L57.9369319,89.5135932 C56.5810262,87.9967974 56.6359105,85.6685454 58.0972465,84.2165174 L58.0972465,84.2165174 L60.3000542,82.0281701 L51.4984636,82.0281701 C49.3872387,82.0281701 47.676086,80.3170174 47.676086,78.2057925 C47.676086,76.0945676 49.3872387,74.383415 51.4984636,74.383415 L51.4984636,74.383415 L60.3000542,74.383415 L58.0297644,72.1854274 C56.5258782,70.7297426 56.5065976,68.3196685 57.9863831,66.839883 L57.9863831,66.839883 Z"
+        fill={`url(#${props.id})`}
+        fill-rule="nonzero"
+      />
+    </>
+  )
+}
+
+// 页面上可能同时出现多个标志，渐变的名称需要在页面内唯一。
+function gradientId() {
+  return "lingxi-logo-gradient-" + createUniqueId().replace(/[^a-zA-Z0-9_-]/g, "")
+}
 
 export const Mark = (props: { class?: string }) => {
+  const id = gradientId()
   return (
     <svg
       data-component="logo-mark"
@@ -9,13 +39,16 @@ export const Mark = (props: { class?: string }) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path data-slot="logo-logo-mark-shadow" d="M12 16H4V8H12V16Z" fill="var(--icon-weak-base)" />
-      <path data-slot="logo-logo-mark-o" d="M12 4H4V16H12V4ZM16 20H0V0H16V20Z" fill="var(--icon-strong-base)" />
+      {/* 图形为 16x16，在这个 16x20 的区域内垂直居中 */}
+      <g transform="translate(0 2) scale(0.1)">
+        <LingxiGlyph id={id} />
+      </g>
     </svg>
   )
 }
 
 export const Splash = (props: Pick<ComponentProps<"svg">, "ref" | "class">) => {
+  const id = gradientId()
   return (
     <svg
       ref={props.ref}
@@ -25,13 +58,16 @@ export const Splash = (props: Pick<ComponentProps<"svg">, "ref" | "class">) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path d="M60 80H20V40H60V80Z" fill="var(--icon-base)" />
-      <path d="M60 20H20V80H60V20ZM80 100H0V0H80V100Z" fill="var(--icon-strong-base)" />
+      {/* 图形为 80x80，在这个 80x100 的区域内垂直居中 */}
+      <g transform="translate(0 10) scale(0.5)">
+        <LingxiGlyph id={id} />
+      </g>
     </svg>
   )
 }
 
 export const Logo = (props: { class?: string }) => {
+  const id = gradientId()
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -39,24 +75,23 @@ export const Logo = (props: { class?: string }) => {
       fill="none"
       classList={{ [props.class ?? ""]: !!props.class }}
     >
-      <g>
-        <path d="M18 30H6V18H18V30Z" fill="var(--icon-weak-base)" />
-        <path d="M18 12H6V30H18V12ZM24 36H0V6H24V36Z" fill="var(--icon-base)" />
-        <path d="M48 30H36V18H48V30Z" fill="var(--icon-weak-base)" />
-        <path d="M36 30H48V12H36V30ZM54 36H36V42H30V6H54V36Z" fill="var(--icon-base)" />
-        <path d="M84 24V30H66V24H84Z" fill="var(--icon-weak-base)" />
-        <path d="M84 24H66V30H84V36H60V6H84V24ZM66 18H78V12H66V18Z" fill="var(--icon-base)" />
-        <path d="M108 36H96V18H108V36Z" fill="var(--icon-weak-base)" />
-        <path d="M108 12H96V36H90V6H108V12ZM114 36H108V12H114V36Z" fill="var(--icon-base)" />
-        <path d="M144 30H126V18H144V30Z" fill="var(--icon-weak-base)" />
-        <path d="M144 12H126V30H144V36H120V6H144V12Z" fill="var(--icon-strong-base)" />
-        <path d="M168 30H156V18H168V30Z" fill="var(--icon-weak-base)" />
-        <path d="M168 12H156V30H168V12ZM174 36H150V6H174V36Z" fill="var(--icon-strong-base)" />
-        <path d="M198 30H186V18H198V30Z" fill="var(--icon-weak-base)" />
-        <path d="M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z" fill="var(--icon-strong-base)" />
-        <path d="M234 24V30H216V24H234Z" fill="var(--icon-weak-base)" />
-        <path d="M216 12V18H228V12H216ZM234 24H216V30H234V36H210V6H234V24Z" fill="var(--icon-strong-base)" />
+      {/* 左侧是 LingxiCode 的图形，右侧是 LingxiCode 的字样 */}
+      <g transform="translate(3 3) scale(0.225)">
+        <LingxiGlyph id={id} />
       </g>
+      <text
+        x="52"
+        y="32.5"
+        font-family={'system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'}
+        font-size="30"
+        font-weight="600"
+        fill="var(--icon-base)"
+        // 字样的宽度固定下来，这样在不同的系统字体下，它都位于图形的右侧，不会超出边界
+        textLength="178"
+        lengthAdjust="spacingAndGlyphs"
+      >
+        LingxiCode
+      </text>
     </svg>
   )
 }
