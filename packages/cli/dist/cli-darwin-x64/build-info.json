@@ -1,0 +1,14 @@
+{
+  "version": "2.4.3",
+  "commit": "c0811f2d5db46491b052e07b22e9d81341ad5d74",
+  "buildTarget": "cli-darwin-x64",
+  "buildMode": "incremental",
+  "buildDate": "2026-12-22T03:33:06Z",
+  "bunVersion": "1.4.4",
+  "bunBase": "bun-darwin-x64",
+  "bunBaseSha256": "c35307c7d45d65c5a385a58c4a6cb0bb9499e4e626abdee207c177a77ba666ab",
+  "binarySha256": "64049695b73939d84ee515306c17281d460625a83861d7417eb4e355d596fe32",
+  "binarySize": "231M",
+  "platform": "darwin-x64",
+  "targetOS": "macOS (Intel)"
+}
