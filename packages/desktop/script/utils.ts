@@ -19,6 +19,9 @@ export function resolveChannel(): Channel {
   return "dev"
 }
 
+// LingxiCode：x64 的三个平台，命令行程序使用现有的标准版产物目录（目录名不带 baseline）。
+// 上游默认搭配“兼容版”命令行程序。此前已核实，Bun 1.4.4 的标准版与兼容版是同一个程序，
+// 所以直接使用标准版的产物。
 export const CLI_BINARIES: Array<{ target: string; package: string; os: string; cpu: string }> = [
   {
     target: "darwin-arm64",
@@ -28,7 +31,7 @@ export const CLI_BINARIES: Array<{ target: string; package: string; os: string; 
   },
   {
     target: "darwin-x64",
-    package: "@opencode/cli-darwin-x64-baseline",
+    package: "@opencode/cli-darwin-x64",
     os: "darwin",
     cpu: "x64",
   },
@@ -40,13 +43,13 @@ export const CLI_BINARIES: Array<{ target: string; package: string; os: string; 
   },
   {
     target: "windows-x64",
-    package: "@opencode/cli-windows-x64-baseline",
+    package: "@opencode/cli-windows-x64",
     os: "win32",
     cpu: "x64",
   },
   {
     target: "linux-x64",
-    package: "@opencode/cli-linux-x64-baseline",
+    package: "@opencode/cli-linux-x64",
     os: "linux",
     cpu: "x64",
   },
