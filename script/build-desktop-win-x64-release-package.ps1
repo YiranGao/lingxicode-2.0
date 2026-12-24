@@ -3,15 +3,15 @@
     LingxiCode 桌面版（Windows x64，免安装版）的打包脚本。
 
 .DESCRIPTION
-    使用应用目录生成部署包。依次执行以下步骤：
+    使用构建脚本生成的应用目录制作部署包。依次执行以下步骤：
     1. 环境检查：命令行版的产物及其校验值
-    2. 构建：调用 build-desktop-win-x64.ps1 生成应用目录（使用 -SkipBuild 时跳过）
-    3. 检查应用目录的结构
-    4. 压缩为 zip
-    5. 生成校验清单
+    2. 检查应用目录的结构
+    3. 压缩为 zip
+    4. 生成校验清单
 
+    与命令行版的做法相同：构建和打包分为两个脚本，本脚本不负责构建。
     应用目录由 script\build-desktop-win-x64.ps1 生成，位于工程根目录下的 dist\desktop\app。
-    默认情况下，本脚本会先调用它重新构建；如果已经构建好，可以加上 -SkipBuild。
+    还没有构建时，本脚本会提示先运行构建脚本。
 
     压缩包与命令行版相同，其中不带有顶层的文件夹：解压后，各个文件和文件夹直接位于
     解压的目标位置。
@@ -22,9 +22,6 @@
     压缩包超过 100 MB，不纳入版本管理。请用 7-Zip 把它分卷后入库，并把各卷的校验值
     补充到 artifacts\desktop-win-x64\release\SHA256SUMS 中。
 
-.PARAMETER SkipBuild
-    跳过构建，直接使用已有的应用目录。
-
 .PARAMETER SkipZip
     跳过压缩步骤。
 
@@ -33,7 +30,6 @@
 #>
 
 param(
-    [switch]$SkipBuild,
     [switch]$SkipZip
 )
 
@@ -92,7 +88,7 @@ Write-Info "工程目录：$Root"
 
 Write-Step "步骤 1：环境检查"
 
-# 第 3 步要核对应用包中的命令行程序与命令行版的产物是否一致，所以先读取产物及其校验值
+# 第 2 步要核对应用包中的命令行程序与命令行版的产物是否一致，所以先读取产物及其校验值
 $CliExe = Join-Path $CliBinDir "opencode.exe"
 $CliChecksums = Join-Path $CliBinDir "opencode.exe.sha256"
 if (-not (Test-Path $CliExe)) {
@@ -105,34 +101,16 @@ if (-not $expectedCliHash -or $expectedCliHash -ne $actualCliHash) {
 }
 Write-Info "命令行版的产物：校验值一致（$actualCliHash）"
 
-if (-not (Test-Path $BuildScript)) {
-    Stop-WithError "没有找到构建脚本 $BuildScript"
-}
-
-# ============================================================
-# 步骤 2：构建
-# ============================================================
-
-Write-Step "步骤 2：构建"
-
-if ($SkipBuild) {
-    Write-Info "已跳过（-SkipBuild），使用已有的应用目录"
-} else {
-    & $BuildScript
-    if ($LASTEXITCODE -ne 0) {
-        Stop-WithError "构建失败（退出码 $LASTEXITCODE），打包中止"
-    }
-}
-
-# ============================================================
-# 步骤 3：检查应用目录的结构
-# ============================================================
-
-Write-Step "步骤 3：检查应用目录的结构"
-
 if (-not (Test-Path $PackedDir)) {
-    Stop-WithError "没有找到应用目录 $PackedDir。请去掉 -SkipBuild 重新运行"
+    Stop-WithError "没有找到应用目录 $PackedDir。请先运行构建脚本 script\build-desktop-win-x64.ps1"
 }
+Write-Info "应用目录：$PackedDir"
+
+# ============================================================
+# 步骤 2：检查应用目录的结构
+# ============================================================
+
+Write-Step "步骤 2：检查应用目录的结构"
 
 $requiredFiles = @(
     "LingxiCode.exe",
@@ -184,10 +162,10 @@ Write-Info "应用包中的命令行程序：与命令行版的产物一致，�
 Write-Info ("应用目录共 {0} 个文件，{1:N0} MB" -f $packedFiles.Count, ($packedSize / 1MB))
 
 # ============================================================
-# 步骤 4：压缩
+# 步骤 3：压缩
 # ============================================================
 
-Write-Step "步骤 4：压缩"
+Write-Step "步骤 3：压缩"
 
 if ($SkipZip) {
     Write-Info "已跳过（-SkipZip）"
@@ -218,10 +196,10 @@ if ($SkipZip) {
 }
 
 # ============================================================
-# 步骤 5：生成校验清单
+# 步骤 4：生成校验清单
 # ============================================================
 
-Write-Step "步骤 5：生成校验清单"
+Write-Step "步骤 4：生成校验清单"
 
 if ($SkipZip) {
     Write-Info "已跳过（-SkipZip），校验清单保持不变"
