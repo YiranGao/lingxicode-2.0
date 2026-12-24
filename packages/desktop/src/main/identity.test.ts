@@ -16,12 +16,13 @@ test.each([
     appID: "ai.opencode.desktop.beta",
     appUserModelID: "ai.opencode.desktop.beta",
   },
+  // LingxiCode：企业内网离线版使用自己的应用名称和应用标识
   {
     channel: "prod",
     packaged: true,
-    appName: "OpenCode",
-    appID: "ai.opencode.desktop",
-    appUserModelID: "ai.opencode.desktop",
+    appName: "LingxiCode",
+    appID: "ai.lingxicode.desktop",
+    appUserModelID: "ai.lingxicode.desktop",
   },
   {
     channel: "local",
