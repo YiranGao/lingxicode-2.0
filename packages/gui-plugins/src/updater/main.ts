@@ -23,6 +23,10 @@ const setup: Plugin.MainSetup = async (ctx) => {
 
   if (build.packaged && !enabled) runFork(Effect.logInfo("auto updater disabled, app-update.yml is missing"))
 
+  // LingxiCode：企业内网离线版不自动更新。更新功能被禁用后（应用包中没有 app-update.yml）在这里直接结束，
+  // 不再提供更新服务，也不在应用菜单中加入“检查更新”一项。上游在禁用时仍会加入一个不可点击的菜单项。
+  if (!enabled) return
+
   // The update main staged for the next start; stored before in the updater's settings file.
   const ready = builtin.storage.store("ready", {
     schema: Schema.NullOr(Schema.Struct({ version: Schema.String })),
