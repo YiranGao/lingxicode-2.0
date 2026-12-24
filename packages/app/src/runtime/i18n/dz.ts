@@ -3,7 +3,7 @@ import en from "./en"
 type Keys = keyof typeof en
 
 export const dict = {
-  "desktop.menu.app": "OpenCode",
+  "desktop.menu.app": "LingxiCode",
   "desktop.menu.file": "ཡིག༌སྣོད",
   "desktop.menu.edit": "ཞུན༌དག",
   "desktop.menu.view": "བསམ༌འཆར",
@@ -163,7 +163,7 @@ export const dict = {
   "provider.connect.status.waiting": "གནང་བ་ལུ་སྒུག་སྡོདཔ་ཨིན།",
   "provider.connect.status.failed": "དབང་སྤྲོད་འཐུས་ཤོར་བྱུང་ཡོདཔ།: {{error}}",
   "provider.connect.apiKey.description":
-    "ཁྱོད་རའི་རྩིས་ཐོ་མཐུད་ནིའི་དོན་ལུ་ ཁྱོད་རའི་ {{provider}} API ལྡེ་མིག་བཙུགས་ཞིནམ་ལས་ OpenCode ནང་ལུ་ {{provider}} དཔེ་ཚད་ཚུ་ལག་ལེན་འཐབ།",
+    "ཁྱོད་རའི་རྩིས་ཐོ་མཐུད་ནིའི་དོན་ལུ་ ཁྱོད་རའི་ {{provider}} API ལྡེ་མིག་བཙུགས་ཞིནམ་ལས་ LingxiCode ནང་ལུ་ {{provider}} དཔེ་ཚད་ཚུ་ལག་ལེན་འཐབ།",
   "provider.connect.apiKey.label": "{{provider}} APIལྡེ་མིག།",
   "provider.connect.apiKey.placeholder": "APIལྡེ་མིག།",
   "provider.connect.apiKey.required": "APIལྡེ་མིག་དགོས་མཁོ་ཡོད།",
@@ -277,7 +277,7 @@ export const dict = {
   "error.page.action.checkUpdates": "དུས་མཐུན་ཚུ་ཞིབ་དཔྱད་འབད།",
   "error.page.action.updateTo": "{{version}} ལུ་དུས་མཐུན་བཟོ།",
   "error.page.circular": "[སྒོར་ཐིག་] .",
-  "error.page.report.prefix": "འཛོལ་བ་འདི་OpenCodeསྡེ་ཚན་ལུ་སྙན་ཞུ་འབད་གནང་།",
+  "error.page.report.prefix": "འཛོལ་བ་འདི་LingxiCodeསྡེ་ཚན་ལུ་སྙན་ཞུ་འབད་གནང་།",
   "error.page.report.discord": "on Discordལུ།",
   "error.page.version": "ཐོན་རིམ: {{version}}",
   "error.dev.rootNotFound":
@@ -300,7 +300,7 @@ export const dict = {
   "error.chain.modelNotFound": "དཔེ་ཚད་འཚོལ་མ་ཐོབ།: {{provider}}/{{model}}",
   "error.chain.checkConfig": "ཁྱོད་ཀྱི་རིམ་སྒྲིག་ (opencode.json) བྱིན་མི་/དཔེ་ཚད་མིང་ཚུ་ཞིབ་དཔྱད་འབད།",
   "error.chain.mcpFailed":
-    'MCP སར་བར་ "{{name}}" འཐུས་ཤོར་བྱུང་ཡོདཔ། དྲན་འཛིན་ OpenCode གིས་ ད་ལྟོ་ཡང་ MCP བདེན་བཤད་ལུ་རྒྱབ་སྐྱོར་མི་འབད།',
+    'MCP སར་བར་ "{{name}}" འཐུས་ཤོར་བྱུང་ཡོདཔ། དྲན་འཛིན་ LingxiCode གིས་ ད་ལྟོ་ཡང་ MCP བདེན་བཤད་ལུ་རྒྱབ་སྐྱོར་མི་འབད།',
   "error.chain.providerAuthFailed": "བྱིན་མི་བདེན་བཤད་འཐུས་ཤོར་བྱུང་ཡོདཔ།({{provider}}): {{message}}",
   "error.chain.providerInitFailed":
     'བྱིན་མི་ "{{provider}}" འགོ་བཙུགས་ནི་ལུ་འཐུས་ཤོར་འབྱུང་ཡོདཔ། ངོ་རྟགས་དང་རིམ་སྒྲིག་ཞིབ་དཔྱད་འབད།',
@@ -403,16 +403,16 @@ export const dict = {
   "settings.general.section.notifications": "རིམ་ལུགས་བརྡ་བསྐུལ་ཚུ།",
   "settings.general.section.sounds": "སྒྲའི་ནུས་པ།",
   "settings.general.row.language.title": "སྐད༌ཡིག",
-  "settings.general.row.language.description": "OpenCodeགི་དོན་ལུ་ བཀྲམ་སྟོན་སྐད་ཡིག་བསྒྱུར་བཅོས་འབད།",
+  "settings.general.row.language.description": "LingxiCodeགི་དོན་ལུ་ བཀྲམ་སྟོན་སྐད་ཡིག་བསྒྱུར་བཅོས་འབད།",
   "settings.general.row.shell.title": "ཊར་མི་ནཱལ་ Shell",
   "settings.general.row.shell.description": "ཊར་མི་ནཱལ་དང་ལས་ཚབ་ལག་ཆས་ཚུ་གིས་ལག་ལེན་འཐབ་མི་ Shell",
   "settings.general.row.shell.autoDefault": "རང་བཞིན་ (སྔོན་སྒྲིག)",
   "settings.general.row.shell.terminalOnly": "ཊར་མི་ནཱལ་རྐྱངམ་ཅིག།",
   "settings.general.row.colorScheme.title": "ཚོས་གཞིའི་འཆར་གཞི།",
   "settings.general.row.colorScheme.description":
-    "OpenCode གིས་ རིམ་ལུགས་དང་ འོད་ ཡང་ན་ གནགཔོ་གི་བརྗོད་དོན་ལུ་ རྗེས་སུ་འཇུག་ནི་ཨིན་ན་ གདམ་ཁ་རྐྱབས།",
+    "LingxiCode གིས་ རིམ་ལུགས་དང་ འོད་ ཡང་ན་ གནགཔོ་གི་བརྗོད་དོན་ལུ་ རྗེས་སུ་འཇུག་ནི་ཨིན་ན་ གདམ་ཁ་རྐྱབས།",
   "settings.general.row.theme.title": "བརྗོད༌དོན",
-  "settings.general.row.theme.description": "OpenCodeའདི་བརྗོད་དོན་ག་དེ་སྦེ་ཡོདཔ་ཨིན་ན་སྲོལ་སྒྲིག་འབད།",
+  "settings.general.row.theme.description": "LingxiCodeའདི་བརྗོད་དོན་ག་དེ་སྦེ་ཡོདཔ་ཨིན་ན་སྲོལ་སྒྲིག་འབད།",
   "settings.general.row.font.title": "ཨང་རྟགས་ཡིག་གཟུགས།",
   "settings.general.row.font.description": "གསང་གྲངས་སྡེབ་ཚན་ཚུ་ནང་ལག་ལེན་འཐབ་མི་ཡིག་གཟུགས་སྲོལ་སྒྲིག་འབད།",
   "settings.general.row.terminalFont.title": "ཊར་མི་ནཱལ་ཡིག་གཟུགས།",
@@ -562,7 +562,7 @@ export const dict = {
   "command.project.copyID": "ལས་གཞིའི་ཨའི་ཌི་འདྲ་བཤུས་འབད།",
   "command.session.copyID": "ལཱ་ཡུན་གྱི་ཨའི་ཌི་འདྲ་བཤུས་འབད།",
   "server.row.incompatible":
-    "སར་བར་འདི་གིས་ གློག་རིམ་འདི་དང་མཐུན་འགྱུར་མེད་པའི་ OpenCode {{version}} གཡོག་བཀོལ་དོ། འཕྲོ་མཐུད་ཀྱི་དོན་ལུ་ OpenCode V2 ལུ་ཡར་སེང་འབད།",
+    "སར་བར་འདི་གིས་ གློག་རིམ་འདི་དང་མཐུན་འགྱུར་མེད་པའི་ LingxiCode {{version}} གཡོག་བཀོལ་དོ། འཕྲོ་མཐུད་ཀྱི་དོན་ལུ་ LingxiCode V2 ལུ་ཡར་སེང་འབད།",
   "toast.session.copyID.failed.title": "ལཱ་ཡུན་གྱི་ཨའི་ཌི་འདྲ་བཤུས་འབད་མ་ཚུགས།",
   "toast.session.copyID.failed.description": "ལཱ་ཡུན་གྱི་ཨའི་ཌི་འདྲ་བཤུས་འབདཝ་ད་ འཛོལ་བ་ཅིག་བྱུང་ནུག།",
   "toast.project.copyID.failed.title": "ལས་གཞིའི་ཨའི་ཌི་འདྲ་བཤུས་འབད་མ་ཚུགས།",
@@ -572,7 +572,7 @@ export const dict = {
   "error.page.action.reload": "ཡང་བསྐྱར་མངོན་གསལ།",
   "session.error.incompatible": "སར་བར་ཐོན་རིམ་འདི་ལུ་རྒྱབ་སྐྱོར་མེད།",
   "session.error.incompatible.description":
-    "{{server}} གིས་ གློག་རིམ་འདི་དང་མཐུན་འགྱུར་མེད་པའི་ OpenCode {{version}} གཡོག་བཀོལ་དོ། འཕྲོ་མཐུད་ཀྱི་དོན་ལུ་ སར་བར་འདི་ OpenCode V2 ལུ་ཡར་སེང་འབད།",
+    "{{server}} གིས་ གློག་རིམ་འདི་དང་མཐུན་འགྱུར་མེད་པའི་ LingxiCode {{version}} གཡོག་བཀོལ་དོ། འཕྲོ་མཐུད་ཀྱི་དོན་ལུ་ སར་བར་འདི་ LingxiCode V2 ལུ་ཡར་སེང་འབད།",
   "session.background.moveInline": "གཡོག་བཀོལ་དོ་ཡོད་པའི་ལཱ་འདི་རྒྱབ་ཁར་སྤོ་ནིའི་དོན་ལུ་ {{keybind}} ཨེབ།",
   "command.session.background": "རྒྱབ་ཁར་སྤོ།",
   "settings.tab.preferences": "དགའ་གདམ་ཚུ།",
@@ -764,7 +764,7 @@ export const dict = {
     "ཝེབ་འཚོལ་ཞིབ་འབད་ནི་ལུ་ལག་ལེན་འཐབ་མི་ འཚོལ་ཞིབ་བྱིན་མི་ལས་ཚབ་ཚུ་སེལ་འཐུ་འབད།",
   "settings.projects.search.placeholder": "ལས་གཞི་འཚོལ་ཞིབ་",
   "project.settings.name.title": "ལས་འགུལ་གྱི་མིང་",
-  "project.settings.name.description": "ལས་འགུལ་འདི་གི་དོན་ལུ་ OpenCode ཡོངས་རྫོགས་ནང་སྟོན་ཡོད་པའི་མིང་།",
+  "project.settings.name.description": "ལས་འགུལ་འདི་གི་དོན་ལུ་ LingxiCode ཡོངས་རྫོགས་ནང་སྟོན་ཡོད་པའི་མིང་།",
   "project.settings.icon.description": "གྲོས་འཆར་: ༡༢༨×༡༢༨px. གཟུགས་བརྙན་ཅིག་སྐྱེལ་བཙུགས་འབད་ནི་ལུ་ཨེབ་གཏང་ཡང་ན་འདྲུད།",
   "project.settings.color.description":
     "སྲོལ་སྒྲིག་གཟུགས་བརྙན་གཞི་སྒྲིག་མ་འབད་བའི་སྐབས་ལས་འགུལ་ངོས་དཔར་གྱི་དོན་ལུ་ལག་ལེན་འཐབ་ཡོདཔ་ཨིན།",
@@ -772,11 +772,11 @@ export const dict = {
   "project.settings.worktree.startup.hint.base": "གཞི་རྟེན་ལཱ་ཤིང་གི་དོན་ལུ་ $OPENCODE_WORKTREE_BASE ལག་ལེན་འཐབ།",
   "project.settings.worktree.startup.hint.new": "ལཱ་གི་ཤིང་གསརཔ་གི་དོན་ལུ་ $OPENCODE_WORKTREE_PATH ལག་ལེན་འཐབ།",
   "project.settings.extensions.empty.mcps.title": "ད་ལྟོ་ MCPs མེད།",
-  "project.settings.extensions.empty.mcps.description": "MCPs ལུ་ཐོབ་ཚུགས་པའི་ OpenCode འདི་ན་འབྱུངམ་ཨིན།",
+  "project.settings.extensions.empty.mcps.description": "MCPs ལུ་ཐོབ་ཚུགས་པའི་ LingxiCode འདི་ན་འབྱུངམ་ཨིན།",
   "project.settings.extensions.empty.plugins.title": "ད་ལྟོ་པ་ལག་ཨིནསི་མེད།",
-  "project.settings.extensions.empty.plugins.description": "OpenCode ལུ་ཡོད་པའི་པ་ལག་ཨིན་ཚུ་ ནཱ་ལུ་འབྱུངམ་ཨིན།",
+  "project.settings.extensions.empty.plugins.description": "LingxiCode ལུ་ཡོད་པའི་པ་ལག་ཨིན་ཚུ་ ནཱ་ལུ་འབྱུངམ་ཨིན།",
   "project.settings.extensions.empty.skills.title": "ད་ལྟོ་རིག་རྩལ་མེད།",
-  "project.settings.extensions.empty.skills.description": "OpenCode ལུ་ཡོད་པའི་རིག་རྩལ་ཚུ་ ནཱ་ལུ་འབྱུང་འོང་།",
+  "project.settings.extensions.empty.skills.description": "LingxiCode ལུ་ཡོད་པའི་རིག་རྩལ་ཚུ་ ནཱ་ལུ་འབྱུང་འོང་།",
   "project.settings.extensions.lsp.configured": "རིམ་སྒྲིག་འབད་ཡོད་པའི་སྐད་ཡིག་སར་བར་ཚུ།",
   "project.settings.extensions.lsp.status.enabled": "རིམ་སྒྲིག་ནང་ལུ་ལྕོགས་ཅན་བཟོ་ཡོདཔ།",
   "project.settings.extensions.lsp.status.disabled": "རིམ་སྒྲིག་ནང་ལུ་ལྕོགས་མིན་བཟོ་ཡོདཔ།",
@@ -798,7 +798,7 @@ export const dict = {
   "settings.timeline.collapsed.label": "{{activity}} རྡིབ་སོང་",
   "session.new.workspace.search.empty": "མཐུན་སྒྲིག་ལཱ་ཤིང་མེད།",
   "settings.workspaces.description": "ལཱ་གི་ཤིང་ཚུ་བསྐྱར་ཞིབ་འབད་དེ་ ཌིཀསི་ལག་ལེན་འཛིན་སྐྱོང་འཐབ།",
-  "settings.workspaces.empty.description": "OpenCode ནང་གསར་བསྐྲུན་འབད་ཡོད་པའི་ལཱ་ཤིང་ཚུ་ ནཱ་ལུ་འབྱུངམ་ཨིན།",
+  "settings.workspaces.empty.description": "LingxiCode ནང་གསར་བསྐྲུན་འབད་ཡོད་པའི་ལཱ་ཤིང་ཚུ་ ནཱ་ལུ་འབྱུངམ་ཨིན།",
   "settings.workspaces.sessions.filtered.one": "{{count}} ལཱ་ཡུན་",
   "settings.workspaces.sessions.filtered.other": "{{count}} ལཱ་ཡུན་ཚུ་",
   "settings.workspaces.deleteAll.confirm.one":
@@ -851,22 +851,22 @@ export const dict = {
   "voice.captions.hide": "ཡིག་བཀོད་སྦ་བཞག",
   "voice.connecting": "མཐུད་དོ…",
   "voice.you": "ཁྱོད:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "LingxiCode:",
   "voice.failure.unavailable": "སྐད་འབོད་ཀྱི་དོན་ལུ་ སར་བར་འདི་གུ་ OpenAI API ལྡེ་མིག་དགོཔ་ཨིན།",
   "voice.failure.microphone": "འབོད་ནིའི་དོན་ལུ་ སྒྲ་དུང་འཛུལ་སྤྱོད་དགོཔ་ཨིན།",
   "voice.failure.dropped": "སྐད་འབོད་འདི་ མཐུད་ལམ་ཆད་སོང་།",
   "voice.failure.connection": "སྐད་འབོད་མཐུད་མ་ཚུགས།",
-  "desktop.microphoneUsage": "OpenCode གིས་ སྐད་འབོད་ཀྱི་དོན་ལུ་ ཁྱོད་ཀྱི་སྒྲ་དུང་ལག་ལེན་འཐབ་ཨིན།",
+  "desktop.microphoneUsage": "LingxiCode གིས་ སྐད་འབོད་ཀྱི་དོན་ལུ་ ཁྱོད་ཀྱི་སྒྲ་དུང་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.documentsFolderUsage":
-    "OpenCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Documents སྣོད་འཛིན་ནང་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
+    "LingxiCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Documents སྣོད་འཛིན་ནང་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.desktopFolderUsage":
-    "OpenCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Desktop གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
+    "LingxiCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Desktop གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.downloadsFolderUsage":
-    "OpenCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Downloads སྣོད་འཛིན་ནང་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
+    "LingxiCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཁྱོད་ཀྱི་ Downloads སྣོད་འཛིན་ནང་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.networkVolumesUsage":
-    "OpenCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཡོངས་འབྲེལ་བམ་པོ་གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
+    "LingxiCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ ཡོངས་འབྲེལ་བམ་པོ་གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.removableVolumesUsage":
-    "OpenCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ བཏོན་བཏུབ་པའི་བམ་པོ་གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
+    "LingxiCode གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་མི་ལས་གཞི་དང་ དེ་ནང་གཡོག་བཀོལ་མི་བརྡ་བཀོད་ཚུ་གི་དོན་ལུ་ བཏོན་བཏུབ་པའི་བམ་པོ་གུ་གི་ཡིག་སྣོད་ཚུ་ལག་ལེན་འཐབ་ཨིན།",
   "desktop.contextMenu.spellcheck": "ཡིག་སྦྱོར་ཞིབ་དཔྱད།",
   "desktop.contextMenu.spellcheckLanguages": "ཡིག་སྦྱོར་ཞིབ་དཔྱད་སྐད་ཡིག་ཚུ།",
   "session.location.unavailable": "ལཱ་ཡུན་གྱི་ས་གནས་འཐོབ་མི་ཚུགས།",
@@ -908,7 +908,7 @@ export const dict = {
   "palette.group.settings": "སྒྲིག་སྟངས་ཚུ།",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "མཉམ་བསྡེབ་ཚུ།",
-  "dialog.provider.description": "OpenCode གིས་ལག་ལེན་འཐབ་ཚུགསཔ་སྦེ་ ཞབས་ཏོག་ཚུ་མཐུད།",
+  "dialog.provider.description": "LingxiCode གིས་ལག་ལེན་འཐབ་ཚུགསཔ་སྦེ་ ཞབས་ཏོག་ཚུ་མཐུད།",
   "dialog.provider.group.services": "ཞབས་ཏོག་ཚུ།",
   "dialog.provider.environmentOnly": "མཐའ་འཁོར་རྐྱངམ་ཅིག",
   "dialog.provider.signInRequired": "ནང་བསྐྱོད་དགོ →",
@@ -1018,7 +1018,7 @@ export const dict = {
     "ཁྱོད་ཀྱི་བརའུ་ཟར་ཁ་ཕྱེ་མ་ཚུགས། ལོག་འབད་རྩོལ་བསྐྱེད་ནིའི་དོན་ལུ་ བརའུ་ཟར་ཁ་ཕྱེ་ སེལ་འཐུ་འབད།",
   "provider.connect.oauth.paste.toggle": "ཐབས་འཕྲུལ་གཞན་ཅིག་ལས་ ནང་བསྐྱོད་འབད་དོ་ག?",
   "provider.connect.oauth.paste.description":
-    "ཁྱོད་ཀྱི་བརའུ་ཟར་གྱིས་ OpenCode གཡོག་བཀོལ་མི་འཕྲུལ་ཆས་ལུ་ལྷོད་མ་ཚུགས་པ་ཅིན་ དེ་ཁ་ཕྱོགས་སྒྱུར་ཡོད་པའི་ URL འདི་སྦྱར།",
+    "ཁྱོད་ཀྱི་བརའུ་ཟར་གྱིས་ LingxiCode གཡོག་བཀོལ་མི་འཕྲུལ་ཆས་ལུ་ལྷོད་མ་ཚུགས་པ་ཅིན་ དེ་ཁ་ཕྱོགས་སྒྱུར་ཡོད་པའི་ URL འདི་སྦྱར།",
   "provider.connect.oauth.expired": "དབང་སྤྲོད་ཀྱི་དུས་ཚོད་ཡོལ་ཡོདཔ།",
   "model.details.input.text": "ཡིག་ཚིག",
   "model.details.input.image": "པར།",
@@ -1055,7 +1055,7 @@ export const dict = {
   "dialog.mcp.signIn": "ནང་བསྐྱོད།",
   "dialog.mcp.signIn.open": "{{name}} ལུ་ནང་བསྐྱོད།",
   "dialog.mcp.signIn.description":
-    "{{name}} ལུ་ནང་བསྐྱོད་འབད་ཚུགསཔ་སྦེ་ ཁྱོད་ཀྱི་བརའུ་ཟར་ཁ་ཕྱེཝ་ཨིན། དེ་གིས་ OpenCode གཡོག་བཀོལ་མི་འཕྲུལ་ཆས་ལུ་ལྷོད་མ་ཚུགས་པ་ཅིན་ ཁ་ཕྱོགས་སྒྱུར་ཡོད་པའི་ URL འདི་ འོག་ལུ་སྦྱར།",
+    "{{name}} ལུ་ནང་བསྐྱོད་འབད་ཚུགསཔ་སྦེ་ ཁྱོད་ཀྱི་བརའུ་ཟར་ཁ་ཕྱེཝ་ཨིན། དེ་གིས་ LingxiCode གཡོག་བཀོལ་མི་འཕྲུལ་ཆས་ལུ་ལྷོད་མ་ཚུགས་པ་ཅིན་ ཁ་ཕྱོགས་སྒྱུར་ཡོད་པའི་ URL འདི་ འོག་ལུ་སྦྱར།",
   "dialog.mcp.signIn.syncFailed": "ནང་བསྐྱོད་འབད་ཡོདཔ་ཨིན་རུང་ {{name}} ཡང་སེལ་འབད་མ་ཚུགས: {{error}}",
   "dialog.mcp.error.details":
     "MCP སར་བར: {{name}}\nགནས་སྟངས: འཐུས་ཤོར\nརིམ་སྒྲིག: mcp.servers.{{name}}\nའཛོལ་བ: {{error}}",
@@ -1120,7 +1120,7 @@ export const dict = {
   "home.sessions.load.timeout": "སར་བར་གྱིས་ལན་སྤྲོད་ནི་ལུ་ དུས་ཚོད་ཧ་ཅང་གིས་ཕུགས་སོང་།",
   "tips.browse.title": "ཁྱོད་ཀྱི་བརའུ་ཟར་ཚད་འཛིན་འབད།",
   "tips.browse.description":
-    "OpenCode གིས་ ཁྱོད་ཀྱི་མཆོང་ལྡེ་དང་ ནང་བསྐྱོད་ རྒྱ་བསྐྱེད་ཚུ་དང་གཅིག་ཁར་ ཁྱོད་ཀྱི་བརའུ་ཟར་ནང་ལཱ་འབད་བཅུག",
+    "LingxiCode གིས་ ཁྱོད་ཀྱི་མཆོང་ལྡེ་དང་ ནང་བསྐྱོད་ རྒྱ་བསྐྱེད་ཚུ་དང་གཅིག་ཁར་ ཁྱོད་ཀྱི་བརའུ་ཟར་ནང་ལཱ་འབད་བཅུག",
   "tips.browse.install": "གཞི་བཙུགས།",
   "tips.hex.title": "ཁྱོད་ཀྱི་སྐད་ལག་ལེན་འཐབ།",
   "tips.hex.description":

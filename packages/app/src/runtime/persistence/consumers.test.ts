@@ -158,11 +158,12 @@ describe("persisted consumer schemas", () => {
   })
 
   test("language preserves runtime defaults and normalizes unsupported locales to English", () => {
-    const decode = Schema.decodeUnknownSync(Persistence.withInitial(languageSchema, { locale: "fr" }))
-    expect(decode({})).toEqual({ locale: "fr" })
-    expect(decode({ locale: undefined })).toEqual({ locale: "fr" })
-    expect(decode({ locale: 42 })).toEqual({ locale: "fr" })
+    // LingxiCode：语言精简为 en、zh、zht 后，不再支持的语言（包括精简前支持过的）规范化到英文
+    const decode = Schema.decodeUnknownSync(Persistence.withInitial(languageSchema, { locale: "zh" }))
+    expect(decode({})).toEqual({ locale: "zh" })
+    expect(decode({ locale: undefined })).toEqual({ locale: "zh" })
+    expect(decode({ locale: 42 })).toEqual({ locale: "zh" })
     expect(decode({ locale: "unsupported" })).toEqual({ locale: "en" })
-    expect(decode({ locale: "ar" })).toEqual({ locale: "ar" })
+    expect(decode({ locale: "ar" })).toEqual({ locale: "en" })
   })
 })

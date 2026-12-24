@@ -63,7 +63,7 @@ export const dict = {
   "voice.captions.hide": "Hide captions",
   "voice.connecting": "Connecting…",
   "voice.you": "You:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "LingxiCode:",
   "voice.failure.unavailable": "Voice calls need an OpenAI API key on this server.",
   "voice.failure.microphone": "Microphone access is required to call.",
   "voice.failure.dropped": "The call disconnected.",
@@ -191,7 +191,7 @@ export const dict = {
   "palette.session.location": "{{project}} · {{server}}",
 
   "dialog.provider.title": "Integrations",
-  "dialog.provider.description": "Connect services so OpenCode can use them.",
+  "dialog.provider.description": "Connect services so LingxiCode can use them.",
   "dialog.provider.search.placeholder": "Search providers",
   "dialog.provider.empty": "No providers found",
   "dialog.provider.group.popular": "Popular",
@@ -323,7 +323,7 @@ export const dict = {
   "provider.connect.status.waiting": "Waiting for authorization",
   "provider.connect.status.failed": "Authorization failed: {{error}}",
   "provider.connect.apiKey.description":
-    "Enter your {{provider}} API key to connect your account and use {{provider}} models in OpenCode.",
+    "Enter your {{provider}} API key to connect your account and use {{provider}} models in LingxiCode.",
   "provider.connect.apiKey.label": "{{provider}} API key",
   "provider.connect.apiKey.placeholder": "API key",
   "provider.connect.apiKey.required": "API key is required",
@@ -340,7 +340,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "We couldn't open your browser. Select Open browser to try again.",
   "provider.connect.oauth.paste.toggle": "Signing in from another device?",
   "provider.connect.oauth.paste.description":
-    "If your browser can't reach the machine running OpenCode, paste the URL it was redirected to.",
+    "If your browser can't reach the machine running LingxiCode, paste the URL it was redirected to.",
   "provider.connect.oauth.expired": "Authorization expired",
   "provider.connect.toast.connected.title": "{{provider}} connected",
   "provider.connect.toast.connected.description": "{{provider}} models are now available to use.",
@@ -455,7 +455,7 @@ export const dict = {
   "dialog.mcp.signIn": "Sign in",
   "dialog.mcp.signIn.open": "Sign in to {{name}}",
   "dialog.mcp.signIn.description":
-    "Your browser opens so you can sign in to {{name}}. If it can't reach the machine running OpenCode, paste the URL it was redirected to below.",
+    "Your browser opens so you can sign in to {{name}}. If it can't reach the machine running LingxiCode, paste the URL it was redirected to below.",
   "dialog.mcp.signIn.syncFailed": "Signed in, but couldn't refresh {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP server: {{name}}\nStatus: failed\nConfiguration: mcp.servers.{{name}}\nError: {{error}}",
@@ -545,7 +545,7 @@ export const dict = {
   "dialog.server.menu.show": "Show in project list",
 
   "server.row.incompatible":
-    "This server is running OpenCode {{version}}, which isn't compatible with this app. Upgrade it to OpenCode V2 to continue.",
+    "This server is running LingxiCode {{version}}, which isn't compatible with this app. Upgrade it to LingxiCode V2 to continue.",
 
   "dialog.project.edit.title": "Edit project",
   "dialog.project.edit.icon": "Icon",
@@ -610,7 +610,7 @@ export const dict = {
   "error.page.action.checkUpdates": "Check for updates",
   "error.page.action.updateTo": "Update to {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Please report this error to the OpenCode team",
+  "error.page.report.prefix": "Please report this error to the LingxiCode team",
   "error.page.report.discord": "on Discord",
   "error.page.version": "Version: {{version}}",
 
@@ -634,7 +634,7 @@ export const dict = {
   "error.chain.didYouMean": "Did you mean: {{suggestions}}",
   "error.chain.modelNotFound": "Model not found: {{provider}}/{{model}}",
   "error.chain.checkConfig": "Check your config (opencode.json) provider/model names",
-  "error.chain.mcpFailed": 'MCP server "{{name}}" failed. Note, OpenCode does not support MCP authentication yet.',
+  "error.chain.mcpFailed": 'MCP server "{{name}}" failed. Note, LingxiCode does not support MCP authentication yet.',
   "error.chain.providerAuthFailed": "Provider authentication failed ({{provider}}): {{message}}",
   "error.chain.providerInitFailed":
     'Failed to initialize provider "{{provider}}". Check credentials and configuration.',
@@ -681,7 +681,7 @@ export const dict = {
   "home.sessions.group.older": "Older",
   "home.providerTip": "Connect to 75+ providers to use other models, including Claude, GPT, Gemini, etc",
   "tips.browse.title": "Control your browser",
-  "tips.browse.description": "Let OpenCode work in your browser with your tabs, logins, and extensions.",
+  "tips.browse.description": "Let LingxiCode work in your browser with your tabs, logins, and extensions.",
   "tips.browse.install": "Install",
   "tips.hex.title": "Use your voice",
   "tips.hex.description":
@@ -709,7 +709,7 @@ export const dict = {
   "session.error.notFound.closeTab": "Close Tab",
   "session.error.incompatible": "This server version isn't supported",
   "session.error.incompatible.description":
-    "{{server}} is running OpenCode {{version}}, which isn't compatible with this app. Upgrade the server to OpenCode V2 to continue.",
+    "{{server}} is running LingxiCode {{version}}, which isn't compatible with this app. Upgrade the server to LingxiCode V2 to continue.",
   "session.error.unreachable": "Can't reach this server",
   "session.error.unreachable.description":
     "{{server}} isn't responding, so this session can't load. It will open automatically once the server is reachable again.",
@@ -1183,7 +1183,7 @@ export const dict = {
   "project.settings.autoAccept.on": "On",
   "project.settings.autoAccept.off": "Off",
   "project.settings.name.title": "Project name",
-  "project.settings.name.description": "The name shown for this project throughout OpenCode",
+  "project.settings.name.description": "The name shown for this project throughout LingxiCode",
   "project.settings.icon.description": "Recommended: 128×128px. Click or drag to upload an image.",
   "project.settings.color.description": "Used for the project icon when no custom image is set",
   "project.settings.worktree.startup.description": "Runs once after creating a new worktree",
@@ -1196,11 +1196,11 @@ export const dict = {
   "project.settings.extensions.added": "Added to this project",
   "project.settings.extensions.shared": "Shared with all projects",
   "project.settings.extensions.empty.mcps.title": "No MCPs yet",
-  "project.settings.extensions.empty.mcps.description": "MCPs available to OpenCode will appear here",
+  "project.settings.extensions.empty.mcps.description": "MCPs available to LingxiCode will appear here",
   "project.settings.extensions.empty.plugins.title": "No plugins yet",
-  "project.settings.extensions.empty.plugins.description": "Plugins available to OpenCode will appear here",
+  "project.settings.extensions.empty.plugins.description": "Plugins available to LingxiCode will appear here",
   "project.settings.extensions.empty.skills.title": "No skills yet",
-  "project.settings.extensions.empty.skills.description": "Skills available to OpenCode will appear here",
+  "project.settings.extensions.empty.skills.description": "Skills available to LingxiCode will appear here",
   "project.settings.extensions.lsp.description": "Auto-detected from file types",
   "project.settings.extensions.lsp.configured": "Configured language servers",
   "project.settings.extensions.lsp.status.enabled": "Enabled in config",
@@ -1270,15 +1270,15 @@ export const dict = {
   "settings.timeline.category.commentary": "Commentary",
 
   "settings.general.row.language.title": "Language",
-  "settings.general.row.language.description": "Change the display language for OpenCode",
+  "settings.general.row.language.description": "Change the display language for LingxiCode",
   "settings.general.row.shell.title": "Terminal shell",
   "settings.general.row.shell.description": "Shell used by the terminal and agent tools",
   "settings.general.row.shell.autoDefault": "Auto (Default)",
   "settings.general.row.shell.terminalOnly": "terminal only",
   "settings.general.row.colorScheme.title": "Color scheme",
-  "settings.general.row.colorScheme.description": "Choose whether OpenCode follows the system, light, or dark theme",
+  "settings.general.row.colorScheme.description": "Choose whether LingxiCode follows the system, light, or dark theme",
   "settings.general.row.theme.title": "Theme",
-  "settings.general.row.theme.description": "Customise how OpenCode is themed.",
+  "settings.general.row.theme.description": "Customise how LingxiCode is themed.",
   "settings.general.row.font.title": "Code Font",
   "settings.general.row.font.description": "Customise the font used in code blocks",
   "settings.general.row.terminalFont.title": "Terminal Font",
@@ -1306,10 +1306,10 @@ export const dict = {
   "settings.general.row.spellcheck.description": "Underline misspelled words while typing",
   "settings.general.row.smoothScrolling.title": "Smooth scrolling",
   "settings.general.row.smoothScrolling.description":
-    "Animate mouse-wheel scrolling. Applies after restarting OpenCode",
+    "Animate mouse-wheel scrolling. Applies after restarting LingxiCode",
   "settings.general.row.keepServiceRunning.title": "Keep running in the background",
   "settings.general.row.keepServiceRunning.description":
-    "Keep sessions, terminals and MCP servers going after you quit. Turn off to stop OpenCode, including for the CLI, when the app quits",
+    "Keep sessions, terminals and MCP servers going after you quit. Turn off to stop LingxiCode, including for the CLI, when the app quits",
 
   "sound.option.none": "None",
   "sound.option.alert01": "Alert 01",
@@ -1498,7 +1498,7 @@ export const dict = {
   "settings.workspaces.description": "Review worktrees and manage disk usage",
   "settings.workspaces.filter.all": "All projects",
   "settings.workspaces.empty": "No worktrees yet",
-  "settings.workspaces.empty.description": "Worktrees created in OpenCode will appear here",
+  "settings.workspaces.empty.description": "Worktrees created in LingxiCode will appear here",
   "settings.workspaces.count.one": "{{count}} worktree",
   "settings.workspaces.count.other": "{{count}} worktrees",
   "settings.workspaces.sessions.one": "{{count}} session in {{project}}",
@@ -1547,7 +1547,7 @@ export const dict = {
   "workspace.delete.button": "Delete worktree",
 
   "deepLink.open.title": "Open “{{name}}” as a project?",
-  "deepLink.open.description": "A link asked OpenCode to open this folder.",
+  "deepLink.open.description": "A link asked LingxiCode to open this folder.",
   "deepLink.open.folder": "Folder",
   "deepLink.open.prompt": "Prompt",
   "deepLink.open.warning": "Opening a folder runs the plugins and settings inside it. Only open folders you trust.",
