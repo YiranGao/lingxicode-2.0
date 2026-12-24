@@ -13,6 +13,14 @@ const testOnboarding = process.env.OPENCODE_TEST_ONBOARDING === "1"
 
 const jsCallStackFeature = "DocumentPolicyIncludeJSCallStacksInCrashReports"
 
+// LingxiCode：configureApplication() 为打包版本设置的专用状态目录，见该函数中的说明。
+let dedicatedStateHome: string | undefined
+
+/** LingxiCode：后台服务的登记文件所在的状态目录；未打包运行和测试模式下为 undefined。 */
+export function dedicatedState() {
+  return dedicatedStateHome
+}
+
 // Runs synchronously from the entry module, before Chromium is ready: command-line switches only
 // take effect before ready, the single-instance lock is scoped to userData, and the early window
 // needs userData to find the persisted window list and state.
@@ -57,6 +65,19 @@ export function configureApplication() {
 
   if (customUserData) {
     app.setPath("sessionData", path.join(customUserData, "session"))
+  }
+
+  // LingxiCode：企业内网离线版为后台服务使用专用的状态目录。
+  // 上游把后台服务的登记文件放在所有 OpenCode 实例共用的位置（~/.local/state/opencode/service.json）。
+  // 应用启动时，如果那里登记着一个版本相同的服务，就直接使用它，不再启动自己的命令行程序；
+  // 而那个服务可能是别的程序（例如上游的桌面版）启动的，不会读取企业配置。
+  // 这里把状态目录指向应用自己的数据目录，登记文件随之放在 %APPDATA%\ai.lingxicode.desktop\state 下，
+  // 应用只会连接自己启动的服务。测试模式的状态目录由 createTestRoot() 指定，这里不作改动。
+  if (!testRoot && app.isPackaged) {
+    const state = path.join(app.getPath("userData"), "state")
+    mkdirSync(state, { recursive: true })
+    process.env.XDG_STATE_HOME = state
+    dedicatedStateHome = state
   }
 
   // Reads the settings store, so it runs once userData is set.
