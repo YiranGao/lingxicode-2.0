@@ -155,6 +155,33 @@ foreach ($item in $forbiddenFiles) {
     }
 }
 
+# 应用根目录只应有主程序、配置目录、使用说明，以及 Electron 自带的文件和目录。
+# 应用被运行过后，可能在根目录留下日志等文件（例如 debug.log）。它们不属于部署包，
+# 一旦出现就停止，提示重新构建，避免被带进压缩包。
+$allowedRootItems = @(
+    "LingxiCode.exe",
+    "config",
+    "README.txt",
+    "resources",
+    "locales",
+    "LICENSE.electron.txt",
+    "LICENSES.chromium.html",
+    "chrome_100_percent.pak",
+    "chrome_200_percent.pak",
+    "icudtl.dat",
+    "resources.pak",
+    "snapshot_blob.bin",
+    "v8_context_snapshot.bin",
+    "vk_swiftshader_icd.json"
+)
+$unexpected = @(Get-ChildItem $PackedDir | Where-Object {
+    $allowedRootItems -notcontains $_.Name -and $_.Extension -ne ".dll"
+})
+if ($unexpected.Count -gt 0) {
+    $names = ($unexpected | ForEach-Object { $_.Name }) -join "、"
+    Stop-WithError "应用目录的根目录中出现了预期之外的文件或目录：$names。它们可能是应用运行时生成的，请重新运行构建脚本后再打包"
+}
+
 # 主程序文件属性中的产品名称，用来确认这是 LingxiCode 的主程序。
 # 图标位于 app.asar 内部，不作为单独的文件检查。
 $productName = (Get-Item (Join-Path $PackedDir "LingxiCode.exe")).VersionInfo.ProductName
