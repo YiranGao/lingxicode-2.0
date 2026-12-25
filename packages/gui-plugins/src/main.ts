@@ -7,7 +7,6 @@ import file from "./file"
 import review from "./review"
 import details from "./details"
 import browser from "./browser"
-import pairing from "./pairing"
 import updater from "./updater"
 import ssh from "./ssh"
 import wsl from "./wsl"
@@ -25,7 +24,7 @@ export const builtins = compose({
   review,
   details,
   browser: { ...browser, mainEntry: () => import("./browser/main") },
-  pairing: { ...pairing, mainEntry: () => import("./pairing/main") },
+  // LingxiCode：企业内网离线版不注册配对插件，见 renderer.ts 中的说明。
   updater: { ...updater, mainEntry: () => import("./updater/main") },
   ssh: { ...ssh, mainEntry: () => import("./ssh/main") },
   wsl: { ...wsl, mainEntry: () => import("./wsl/main") },

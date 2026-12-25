@@ -15,8 +15,6 @@ import details from "./details"
 import detailsRenderer from "./details/renderer"
 import browser from "./browser"
 import browserRenderer from "./browser/renderer"
-import pairing from "./pairing"
-import pairingRenderer from "./pairing/renderer"
 import updater from "./updater"
 import updaterRenderer from "./updater/renderer"
 import ssh from "./ssh"
@@ -45,7 +43,8 @@ export const builtins = compose({
   review: { ...review, windowEntry: eager(reviewRenderer) },
   details: { ...details, windowEntry: eager(detailsRenderer) },
   browser: { ...browser, windowEntry: eager(browserRenderer) },
-  pairing: { ...pairing, windowEntry: eager(pairingRenderer) },
+  // LingxiCode：企业内网离线版无法使用配对（需要通过互联网连接其他设备），不注册此插件，
+  // 设置导航中的“配对”入口和“配对设备”命令随之消失。上游的清单在此处还有 pairing 条目。
   updater: { ...updater, windowEntry: eager(updaterRenderer) },
   ssh: { ...ssh, windowEntry: eager(sshRenderer) },
   wsl: { ...wsl, windowEntry: eager(wslRenderer) },
