@@ -1087,6 +1087,7 @@ export const dict = {
   "settings.about.devVersion": "development",
   "settings.about.copyVersionFailed": "Failed to copy version",
   "settings.about.license": "Released under the MIT License",
+  "settings.about.basedOn": "Based on OpenCode. Used under the MIT license.",
   "settings.about.writtenByNames": "Written by {{names}}",
   "settings.about.illustratedByNames": "Illustrated by {{names}}",
   "settings.about.otherContributor.one": "{{count}} other",

@@ -725,6 +725,7 @@ export const dict = {
   "settings.about.version": "版本{{version}}",
   "settings.about.devVersion": "发展",
   "settings.about.license": "根据麻省理工学院许可证发布",
+  "settings.about.basedOn": "本软件基于 OpenCode 开发，按 MIT 许可证使用。",
   "settings.about.otherContributor.one": "{{count}}其他",
   "settings.about.otherContributor.other": "其他{{count}}人",
   "settings.about.firstPublished": "首次在美国密苏里州发布",
