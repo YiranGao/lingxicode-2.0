@@ -25,4 +25,6 @@ export default {
   "quote.addWithoutComment": "引用但不留言",
   "quote.tooLong": "選取內容過長",
   "quote.label": "終端機",
+  "link.confirm": "開啟此終端機連結？",
+  "link.open": "開啟連結",
 }

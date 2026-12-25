@@ -37,4 +37,9 @@ export default {
   "web.reset.title": "從伺服器重新載入",
   "web.reset.description": "清除應用程式的已儲存副本，並載入伺服器上的目前版本",
   "web.reset.action": "從伺服器重新載入",
+  "action.unavailable": "更新無法使用",
+  "installOnQuit.title": "結束時安裝更新",
+  "installOnQuit.description": "結束 LingxiCode 時自動安裝已下載的更新",
+  "installOnQuit.pendingMac": "下載的更新在這次結束時仍會安裝；以後的更新將不再安裝。",
+  "check.unavailable": "此版本在 LingxiCode 之外更新，例如由您的套件管理程式更新。",
 }

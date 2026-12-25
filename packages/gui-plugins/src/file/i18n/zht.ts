@@ -53,4 +53,11 @@ export default {
   "search.failed": "無法搜尋檔案",
   "search.timeout": "伺服器回應時間過長",
   "search.offline": "無法連到此伺服器",
+  "tab.activity": "代理程式活動",
+  "open.app.windowsTerminal": "Windows Terminal",
+  "preview.unavailable": "無法在瀏覽器面板中開啟此工作區檔案。請檢查瀏覽器外掛程式後再試一次。",
+  "preview.outside": "此 HTML 檔案位於工作階段的工作區之外，無法在瀏覽器面板中開啟。",
+  "comment.send": "傳送留言",
+  "comment.steer": "轉向留言",
+  "comment.queue": "排入留言",
 }
