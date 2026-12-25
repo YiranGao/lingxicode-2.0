@@ -1,10 +1,10 @@
 // LingxiCode：上游 MIT 许可证的全文。MIT 许可证要求软件的副本中包含版权声明和许可声明，
 // “关于”页面通过弹窗展示这些内容，此文件就是它们的来源（不需要随部署包新增文件）。
-export const MIT_LICENSE_NOTICE = "Copyright (c) 2025 opencode"
+export const MIT_LICENSE_NOTICE = "Copyright (c) 2026 opencode"
 
 export const MIT_LICENSE_TEXT = `MIT License
 
-Copyright (c) 2025 opencode
+Copyright (c) 2026 opencode
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
