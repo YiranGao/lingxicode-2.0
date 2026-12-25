@@ -75,7 +75,7 @@ export const Logo = (props: { class?: string }) => {
       fill="none"
       classList={{ [props.class ?? ""]: !!props.class }}
     >
-      {/* 左侧是 LingxiCode 的图形，右侧是 LingxiCode 的字样 */}
+      {/* 左侧是 LingxiCode 的图形，右侧是标志字样（按品牌风格全大写并分词） */}
       <g transform="translate(3 3) scale(0.225)">
         <LingxiGlyph id={id} />
       </g>
@@ -90,7 +90,7 @@ export const Logo = (props: { class?: string }) => {
         textLength="178"
         lengthAdjust="spacingAndGlyphs"
       >
-        LingxiCode
+        LINGXI CODE
       </text>
     </svg>
   )
