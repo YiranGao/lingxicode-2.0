@@ -1,7 +1,7 @@
 import { lazy, Show, Suspense, type Component, type ComponentProps } from "solid-js"
 import { Button } from "@opencode/ui/button"
+import { Logo } from "@opencode/ui/logo"
 import { TextInput } from "@opencode/ui/text-input"
-import { Wordmark } from "@opencode/ui/wordmark"
 import { useLanguage } from "@/runtime/i18n/language"
 import { createServerConnectController } from "./controller"
 import { ConnectMethodSwitch } from "./method"
@@ -30,7 +30,8 @@ export function ConnectServerForm(props: {
     <main data-component="connect-server" aria-labelledby="server-connect-title">
       <div class="server-connect-content">
         <div class="server-connect-brand" role="img" aria-label="LingxiCode">
-          <Wordmark />
+          {/* LingxiCode：企业内网离线版的标志。上游在这里显示手写体 OpenCode 字样。 */}
+          <Logo />
         </div>
         <header>
           <h1 id="server-connect-title">{language.t("server.connect.title")}</h1>

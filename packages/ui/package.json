@@ -84,7 +84,6 @@
     "./text-shimmer": "./src/typography/text-shimmer/text-shimmer.tsx",
     "./toast": "./src/feedback/toast/toast.tsx",
     "./tooltip": "./src/overlays/tooltip/tooltip.tsx",
-    "./wordmark": "./src/typography/wordmark/wordmark.tsx",
     "./*": "./src/components/*.tsx",
     "./i18n/*": "./src/i18n/*.ts",
     "./hooks": "./src/hooks/index.ts",
