@@ -1,0 +1,2 @@
+import{S_ as e,Y_ as t,__ as n,ev as r,w_ as i}from"./main-kbZZLJqK.js";var a=i(`<span>`);function o(i){let[o,s]=r(i,[`class`,`classList`,`children`,`appearance`,`variant`]);return(()=>{var r=a();return e(r,t(s,{"data-component":`tag`,get"data-appearance"(){return o.appearance??`compact`},get"data-variant"(){return o.variant??`neutral`},get classList(){return{...o.classList,[o.class??``]:!!o.class}}}),!1,!0),n(r,()=>o.children),r})()}export{o as t};
+//# sourceMappingURL=badge-BbGp9O2f.js.map

@@ -1,0 +1,2 @@
+import{__ as e,w_ as t}from"./main-kbZZLJqK.js";var n=t(`<div data-component=error-details><pre data-slot=error-details-text tabindex=-1></pre><div data-slot=error-details-actions>`);function r(t){return(()=>{var r=n(),i=r.firstChild,a=i.nextSibling;return e(i,()=>t.error),e(a,()=>t.children),r})()}export{r as t};
+//# sourceMappingURL=error-details-dOTuSwyd.js.map

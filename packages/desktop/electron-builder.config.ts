@@ -83,7 +83,8 @@ const getBase = (appId: string): Configuration => {
       ? { desktopName, version: process.env.OPENCODE_VERSION }
       : { desktopName },
     files: [
-      "out/**/*",
+      // LingxiCode：编译产物来自入库目录（构建脚本生成，随仓库分发），不再使用编译工具默认的 out 目录
+      "dist/desktop-windows-x64/**/*",
       "resources/**/*",
       "!resources/opencode-cli*",
       `!**/node_modules/@yuuang/ffi-rs-!(${binding}){,/**/*}`,

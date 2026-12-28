@@ -25,7 +25,10 @@ const flags = [`--${os}`, `--${cli.cpu}`, "--publish", "never", "--config", "ele
 
 process.chdir(dir)
 
-await rm("dist", { recursive: true, force: true })
+// LingxiCode：dist 目录中的 desktop-<平台>/ 子目录是入库的编译产物（构建脚本的输出），
+// 不能删除。这里只清理打包过程的输出（win-unpacked）和打包工具的调试文件。
+await rm(path.join("dist", "win-unpacked"), { recursive: true, force: true })
+await rm("builder-debug.yml", { force: true })
 
 await rm(out, { recursive: true, force: true })
 
