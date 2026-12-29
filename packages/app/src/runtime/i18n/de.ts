@@ -67,7 +67,7 @@ export const dict = {
     "Wählen Sie den Suchanbieter aus, den Agenten zum Durchsuchen des Webs verwenden",
   "settings.projects.search.placeholder": "Projekte suchen",
   "project.settings.name.title": "Projektname",
-  "project.settings.name.description": "Der für dieses Projekt durchgehend angezeigte Name OpenCode",
+  "project.settings.name.description": "Der für dieses Projekt durchgehend angezeigte Name LingxiCode",
   "project.settings.icon.description": "Empfohlen: 128×128px. Klicken oder ziehen Sie, um ein Bild hochzuladen.",
   "project.settings.color.description":
     "Wird für das Projektsymbol verwendet, wenn kein benutzerdefiniertes Bild festgelegt ist",
@@ -76,12 +76,12 @@ export const dict = {
   "project.settings.worktree.startup.hint.base": "Verwenden Sie $OPENCODE_WORKTREE_BASE für den Basisarbeitsbaum.",
   "project.settings.worktree.startup.hint.new": "Verwenden Sie $OPENCODE_WORKTREE_PATH für den neuen Arbeitsbereich.",
   "project.settings.extensions.empty.mcps.title": "Noch kein MCPs",
-  "project.settings.extensions.empty.mcps.description": "MCPs verfügbar für OpenCode wird hier angezeigt",
+  "project.settings.extensions.empty.mcps.description": "MCPs verfügbar für LingxiCode wird hier angezeigt",
   "project.settings.extensions.empty.plugins.title": "Noch keine Plugins",
-  "project.settings.extensions.empty.plugins.description": "Für OpenCode verfügbare Plugins werden hier angezeigt",
+  "project.settings.extensions.empty.plugins.description": "Für LingxiCode verfügbare Plugins werden hier angezeigt",
   "project.settings.extensions.empty.skills.title": "Noch keine Fähigkeiten",
   "project.settings.extensions.empty.skills.description":
-    "Hier werden die für OpenCode verfügbaren Fähigkeiten angezeigt",
+    "Hier werden die für LingxiCode verfügbaren Fähigkeiten angezeigt",
   "project.settings.extensions.lsp.configured": "Konfigurierte Sprachserver",
   "project.settings.extensions.lsp.status.enabled": "In der Konfiguration aktiviert",
   "project.settings.extensions.lsp.status.disabled": "In der Konfiguration deaktiviert",
@@ -102,7 +102,7 @@ export const dict = {
   "settings.timeline.collapsed.label": "{{activity}} ist zusammengebrochen",
   "session.new.workspace.search.empty": "Keine passenden Arbeitsbereiche",
   "settings.workspaces.description": "Überprüfen Sie Arbeitsbereiche und verwalten Sie die Festplattennutzung",
-  "settings.workspaces.empty.description": "In OpenCode erstellte Arbeitsbereiche werden hier angezeigt",
+  "settings.workspaces.empty.description": "In LingxiCode erstellte Arbeitsbereiche werden hier angezeigt",
   "settings.workspaces.sessions.filtered.one": "{{count}}-Sitzung",
   "settings.workspaces.sessions.filtered.other": "{{count}}-Sitzungen",
   "settings.workspaces.deleteAll.confirm.one":
@@ -302,7 +302,7 @@ export const dict = {
   "provider.connect.status.waiting": "Warten auf Autorisierung",
   "provider.connect.status.failed": "Autorisierung fehlgeschlagen: {{error}}",
   "provider.connect.apiKey.description":
-    "Geben Sie Ihren API-Schlüssel für {{provider}} ein, um Ihr Konto zu verbinden und {{provider}}-Modelle in OpenCode zu nutzen.",
+    "Geben Sie Ihren API-Schlüssel für {{provider}} ein, um Ihr Konto zu verbinden und {{provider}}-Modelle in LingxiCode zu nutzen.",
   "provider.connect.apiKey.label": "API-Schlüssel für {{provider}}",
   "provider.connect.apiKey.placeholder": "API-Schlüssel",
   "provider.connect.apiKey.required": "API-Schlüssel ist erforderlich",
@@ -416,7 +416,7 @@ export const dict = {
   "error.page.action.checking": "Prüfen…",
   "error.page.action.checkUpdates": "Nach Updates suchen",
   "error.page.action.updateTo": "Auf {{version}} aktualisieren",
-  "error.page.report.prefix": "Bitte melden Sie diesen Fehler dem OpenCode-Team",
+  "error.page.report.prefix": "Bitte melden Sie diesen Fehler dem LingxiCode-Team",
   "error.page.report.discord": "auf Discord",
   "error.page.version": "Version: {{version}}",
   "error.dev.rootNotFound":
@@ -432,7 +432,7 @@ export const dict = {
   "error.chain.modelNotFound": "Modell nicht gefunden: {{provider}}/{{model}}",
   "error.chain.checkConfig": "Überprüfen Sie die Anbieter- und Modellnamen in Ihrer Konfiguration (opencode.json)",
   "error.chain.mcpFailed":
-    'MCP-Server "{{name}}" fehlgeschlagen. Hinweis: OpenCode unterstützt noch keine MCP-Authentifizierung.',
+    'MCP-Server "{{name}}" fehlgeschlagen. Hinweis: LingxiCode unterstützt noch keine MCP-Authentifizierung.',
   "error.chain.providerAuthFailed": "Anbieter-Authentifizierung fehlgeschlagen ({{provider}}): {{message}}",
   "error.chain.providerInitFailed":
     'Anbieter "{{provider}}" konnte nicht initialisiert werden. Überprüfen Sie Anmeldeinformationen und Konfiguration.',
@@ -511,7 +511,7 @@ export const dict = {
   "settings.general.section.notifications": "Systembenachrichtigungen",
   "settings.general.section.sounds": "Soundeffekte",
   "settings.general.row.language.title": "Sprache",
-  "settings.general.row.language.description": "Die Anzeigesprache für OpenCode ändern",
+  "settings.general.row.language.description": "Die Anzeigesprache für LingxiCode ändern",
   "settings.general.row.shell.title": "Terminal-Shell",
   "settings.general.row.shell.description":
     "Wählen Sie die Shell für Ihr Terminal aus. Kompatible Shells werden auch für Tool-Aufrufe von Agenten verwendet.",
@@ -519,9 +519,9 @@ export const dict = {
   "settings.general.row.shell.terminalOnly": "nur Terminal",
   "settings.general.row.colorScheme.title": "Farbschema",
   "settings.general.row.colorScheme.description":
-    "Wählen Sie, ob OpenCode dem System-, hellen oder dunklen Thema folgt",
+    "Wählen Sie, ob LingxiCode dem System-, hellen oder dunklen Thema folgt",
   "settings.general.row.theme.title": "Thema",
-  "settings.general.row.theme.description": "Das Thema von OpenCode anpassen.",
+  "settings.general.row.theme.description": "Das Thema von LingxiCode anpassen.",
   "settings.general.row.font.title": "Code-Schriftart",
   "settings.general.row.font.description": "Die in Codeblöcken verwendete Schriftart anpassen",
   "settings.general.row.terminalFont.title": "Terminalschriftart",
@@ -703,7 +703,7 @@ export const dict = {
   "error.childStore.persistedCacheCreateFailed": "Dauerhafter Cache konnte nicht erstellt werden",
   "error.childStore.persistedProjectMetadataCreateFailed": "Dauerhafte Projektmetadaten konnten nicht erstellt werden",
   "error.childStore.storeCreateFailed": "Speicher konnte nicht erstellt werden",
-  "desktop.menu.app": "OpenCode",
+  "desktop.menu.app": "LingxiCode",
   "desktop.menu.file": "Datei",
   "desktop.menu.edit": "Bearbeiten",
   "desktop.menu.view": "Ansicht",
@@ -746,14 +746,14 @@ export const dict = {
   "desktop.menu.supportForum": "Supportforum",
   "desktop.menu.shareFeedback": "Feedback senden",
   "desktop.menu.reportBug": "Fehler melden",
-  "desktop.menu.ariaLabel": "OpenCode-Menü",
+  "desktop.menu.ariaLabel": "LingxiCode-Menü",
   "desktop.recovery.action.relaunch": "Neu starten",
   "desktop.recovery.action.exportLogs": "Protokolle exportieren",
   "desktop.recovery.action.keepWaiting": "Weiter warten",
   "desktop.recovery.action.quit": "Beenden",
-  "desktop.recovery.loadFailed": "OpenCode konnte nicht geladen werden",
-  "desktop.recovery.terminated": "Das OpenCode-Fenster wurde unerwartet beendet",
-  "desktop.recovery.unresponsive": "OpenCode reagiert nicht",
+  "desktop.recovery.loadFailed": "LingxiCode konnte nicht geladen werden",
+  "desktop.recovery.terminated": "Das LingxiCode-Fenster wurde unerwartet beendet",
+  "desktop.recovery.unresponsive": "LingxiCode reagiert nicht",
   "desktop.recovery.unresponsive.detail": "Sie können die App neu starten, die Protokolle öffnen oder weiter warten.",
   "desktop.recovery.loadFailed.detail": "Fenster: {{window}}\nURL: {{url}}\nFehler: {{code}} {{description}}",
   "desktop.recovery.terminated.detail": "Fenster: {{window}}\nGrund: {{reason}}\nCode: {{code}}",
@@ -832,7 +832,7 @@ export const dict = {
   "command.project.copyID": "Projekt-ID kopieren",
   "command.session.copyID": "Sitzungs-ID kopieren",
   "server.row.incompatible":
-    "Auf diesem Server wird OpenCode {{version}} ausgeführt, das mit dieser App nicht kompatibel ist. Aktualisieren Sie ihn auf OpenCode V2, um fortzufahren.",
+    "Auf diesem Server wird LingxiCode {{version}} ausgeführt, das mit dieser App nicht kompatibel ist. Aktualisieren Sie ihn auf LingxiCode V2, um fortzufahren.",
   "toast.session.copyID.failed.title": "Sitzungs-ID konnte nicht kopiert werden",
   "toast.session.copyID.failed.description": "Beim Kopieren der Sitzungs-ID ist ein Fehler aufgetreten",
   "toast.project.copyID.failed.title": "Projekt-ID konnte nicht kopiert werden",
@@ -842,7 +842,7 @@ export const dict = {
   "error.page.action.reload": "Neu laden",
   "session.error.incompatible": "Diese Serverversion wird nicht unterstützt",
   "session.error.incompatible.description":
-    "Auf {{server}} wird OpenCode {{version}} ausgeführt, das mit dieser App nicht kompatibel ist. Aktualisieren Sie den Server auf OpenCode V2, um fortzufahren.",
+    "Auf {{server}} wird LingxiCode {{version}} ausgeführt, das mit dieser App nicht kompatibel ist. Aktualisieren Sie den Server auf LingxiCode V2, um fortzufahren.",
   "session.background.moveInline": "Drücken Sie {{keybind}}, um laufende Arbeit in den Hintergrund zu verschieben",
   "command.session.location.cycle": "Sitzungsort wechseln",
   "dialog.provider.anthropic.note": "Direkter Zugriff auf Claude-Modelle per API-Schlüssel",
@@ -861,22 +861,22 @@ export const dict = {
   "voice.captions.hide": "Untertitel ausblenden",
   "voice.connecting": "Verbindung wird hergestellt…",
   "voice.you": "Sie:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "LingxiCode:",
   "voice.failure.unavailable": "Für Sprachanrufe wird auf diesem Server ein OpenAI-API-Schlüssel benötigt.",
   "voice.failure.microphone": "Für Anrufe ist Mikrofonzugriff erforderlich.",
   "voice.failure.dropped": "Der Anruf wurde getrennt.",
   "voice.failure.connection": "Der Anruf konnte nicht verbunden werden.",
-  "desktop.microphoneUsage": "OpenCode verwendet Ihr Mikrofon für Sprachanrufe.",
+  "desktop.microphoneUsage": "LingxiCode verwendet Ihr Mikrofon für Sprachanrufe.",
   "desktop.documentsFolderUsage":
-    "OpenCode verwendet Dateien in Ihrem Dokumente-Ordner für Projekte, die Sie öffnen, und Befehle, die Sie dort ausführen.",
+    "LingxiCode verwendet Dateien in Ihrem Dokumente-Ordner für Projekte, die Sie öffnen, und Befehle, die Sie dort ausführen.",
   "desktop.desktopFolderUsage":
-    "OpenCode verwendet Dateien auf Ihrem Schreibtisch für Projekte, die Sie öffnen, und Befehle, die Sie dort ausführen.",
+    "LingxiCode verwendet Dateien auf Ihrem Schreibtisch für Projekte, die Sie öffnen, und Befehle, die Sie dort ausführen.",
   "desktop.downloadsFolderUsage":
-    "OpenCode verwendet Dateien in Ihrem Downloads-Ordner für Projekte, die Sie öffnen, und Befehle, die Sie dort ausführen.",
+    "LingxiCode verwendet Dateien in Ihrem Downloads-Ordner für Projekte, die Sie öffnen, und Befehle, die Sie dort ausführen.",
   "desktop.networkVolumesUsage":
-    "OpenCode verwendet Dateien auf Netzwerkvolumes für Projekte, die Sie öffnen, und Befehle, die Sie dort ausführen.",
+    "LingxiCode verwendet Dateien auf Netzwerkvolumes für Projekte, die Sie öffnen, und Befehle, die Sie dort ausführen.",
   "desktop.removableVolumesUsage":
-    "OpenCode verwendet Dateien auf Wechseldatenträgern für Projekte, die Sie öffnen, und Befehle, die Sie dort ausführen.",
+    "LingxiCode verwendet Dateien auf Wechseldatenträgern für Projekte, die Sie öffnen, und Befehle, die Sie dort ausführen.",
   "desktop.contextMenu.spellcheck": "Rechtschreibprüfung",
   "desktop.contextMenu.spellcheckLanguages": "Sprachen der Rechtschreibprüfung",
   "session.location.unavailable": "Sitzungsort nicht verfügbar",
@@ -918,7 +918,7 @@ export const dict = {
   "palette.group.settings": "Einstellungen",
   "palette.session.location": "{{project}} · {{server}}",
   "dialog.provider.title": "Integrationen",
-  "dialog.provider.description": "Verbinden Sie Dienste, damit OpenCode sie nutzen kann.",
+  "dialog.provider.description": "Verbinden Sie Dienste, damit LingxiCode sie nutzen kann.",
   "dialog.provider.group.services": "Dienste",
   "dialog.provider.environmentOnly": "Nur Umgebung",
   "dialog.provider.signInRequired": "Anmeldung erforderlich →",
@@ -1026,7 +1026,7 @@ export const dict = {
     "Ihr Browser konnte nicht geöffnet werden. Wählen Sie Browser öffnen, um es erneut zu versuchen.",
   "provider.connect.oauth.paste.toggle": "Anmeldung von einem anderen Gerät?",
   "provider.connect.oauth.paste.description":
-    "Wenn Ihr Browser den Rechner, auf dem OpenCode läuft, nicht erreicht, fügen Sie die URL ein, zu der er weitergeleitet wurde.",
+    "Wenn Ihr Browser den Rechner, auf dem LingxiCode läuft, nicht erreicht, fügen Sie die URL ein, zu der er weitergeleitet wurde.",
   "provider.connect.oauth.expired": "Autorisierung abgelaufen",
   "model.details.input.text": "Text",
   "model.details.input.image": "Bild",
@@ -1063,7 +1063,7 @@ export const dict = {
   "dialog.mcp.signIn": "Anmelden",
   "dialog.mcp.signIn.open": "Bei {{name}} anmelden",
   "dialog.mcp.signIn.description":
-    "Ihr Browser wird geöffnet, damit Sie sich bei {{name}} anmelden können. Wenn er den Rechner, auf dem OpenCode läuft, nicht erreicht, fügen Sie unten die URL ein, zu der er weitergeleitet wurde.",
+    "Ihr Browser wird geöffnet, damit Sie sich bei {{name}} anmelden können. Wenn er den Rechner, auf dem LingxiCode läuft, nicht erreicht, fügen Sie unten die URL ein, zu der er weitergeleitet wurde.",
   "dialog.mcp.signIn.syncFailed": "Angemeldet, aber {{name}} konnte nicht aktualisiert werden: {{error}}",
   "dialog.mcp.error.details":
     "MCP-Server: {{name}}\nStatus: fehlgeschlagen\nKonfiguration: mcp.servers.{{name}}\nFehler: {{error}}",
@@ -1130,7 +1130,7 @@ export const dict = {
   "home.sessions.load.timeout": "Der Server hat zu lange für eine Antwort gebraucht",
   "tips.browse.title": "Browser steuern",
   "tips.browse.description":
-    "Lassen Sie OpenCode in Ihrem Browser arbeiten – mit Ihren Tabs, Anmeldungen und Erweiterungen.",
+    "Lassen Sie LingxiCode in Ihrem Browser arbeiten – mit Ihren Tabs, Anmeldungen und Erweiterungen.",
   "tips.browse.install": "Installieren",
   "tips.hex.title": "Ihre Stimme nutzen",
   "tips.hex.description":

@@ -13,17 +13,17 @@ import {
 
 describe("desktop native translations", () => {
   test.each([
-    ["hr", "Instaliraj CLI...", "Forum za podršku", "CLI je instaliran", "Zadani projekt"],
-    ["hu", "CLI telepítése...", "Támogatási fórum", "CLI telepítve", "Alapértelmezett projekt"],
-    ["is", "Setja upp CLI...", "Aðstoðarspjallborð", "CLI uppsett", "Sjálfgefið verkefni"],
-    ["lt", "Įdiegti CLI...", "Pagalbos forumas", "CLI įdiegtas", "Numatytasis projektas"],
+    ["en", "Install CLI…", "Support Forum", "CLI Installed", "Default Project"],
+    ["zh", "安装 CLI...", "支持论坛", "CLI 已安装", "默认项目"],
+    ["zht", "安裝 CLI...", "支援論壇", "CLI 已安裝", "預設專案"],
   ] as const)(
     "keeps %s native labels attached to their actions",
     async (locale, install, support, installed, project) => {
       const { dict } = await import(`./${locale}`)
       const bundle = createDesktopNativeBundle(locale, (key) => dict[key] ?? DESKTOP_NATIVE_ENGLISH[key])
 
-      expect(bundle.messages["desktop.menu.app"]).toBe("OpenCode")
+      // LingxiCode：应用菜单标题已改为 LingxiCode（各语言文件的 desktop.menu.app 已替换）
+      expect(bundle.messages["desktop.menu.app"]).toBe("LingxiCode")
       expect(bundle.messages["desktop.menu.installCli"]).toBe(install)
       expect(bundle.messages["desktop.menu.supportForum"]).toBe(support)
       expect(bundle.messages["desktop.cli.installed.title"]).toBe(installed)
@@ -66,24 +66,27 @@ describe("desktop native translations", () => {
 
 describe("desktop native locale detection", () => {
   test("follows preference order and skips invalid or unsupported tags", () => {
-    expect(detectDesktopNativeLocale(["not_a_locale", "fr-FR"])).toBe("fr")
-    expect(detectDesktopNativeLocale(["eo", "de-DE"])).toBe("de")
+    // LingxiCode：语言精简为 en、zh、zht 后，不再支持的语言返回 undefined
+    expect(detectDesktopNativeLocale(["not_a_locale", "zh-CN"])).toBe("zh")
+    expect(detectDesktopNativeLocale(["eo", "zh-TW"])).toBe("zht")
   })
 
   test.each([
     [["zh-TW"], "zht"],
     [["zh-SG"], "zh"],
-    [["pa-PK"], "pa"],
-    [["pa-IN", "fr"], "fr"],
-    [["az-Cyrl", "de"], "de"],
-    [["sr-Cyrl"], "sr"],
+    [["en-GB"], "en"],
+    // LingxiCode：不再支持的语言回退英文
+    [["pa-PK"], "en"],
+    [["pa-IN", "fr"], "en"],
+    [["az-Cyrl", "de"], "en"],
+    [["sr-Cyrl"], "en"],
     [["sr-Latn", "en"], "en"],
-    [["uz-Latn"], "uz"],
-    [["no"], "no"],
-    [["nb-NO"], "no"],
-    [["nn-NO"], "no"],
-    [["he"], "he"],
-    [["he-IL"], "he"],
+    [["uz-Latn"], "en"],
+    [["no"], "en"],
+    [["nb-NO"], "en"],
+    [["nn-NO"], "en"],
+    [["he"], "en"],
+    [["he-IL"], "en"],
   ])("uses Unicode likely subtags to map %p to %p", (tags, locale) => {
     expect<string | undefined>(detectDesktopNativeLocale([...tags])).toBe(locale)
   })

@@ -19,6 +19,9 @@ export function resolveChannel(): Channel {
   return "dev"
 }
 
+// LingxiCode：x64 的三个平台，命令行程序使用现有的标准版产物目录（目录名不带 baseline）。
+// 上游默认搭配“兼容版”命令行程序。此前已核实，Bun 1.4.4 的标准版与兼容版是同一个程序，
+// 所以直接使用标准版的产物。
 export const CLI_BINARIES: Array<{ target: string; package: string; os: string; cpu: string }> = [
   {
     target: "darwin-arm64",
@@ -28,7 +31,7 @@ export const CLI_BINARIES: Array<{ target: string; package: string; os: string; 
   },
   {
     target: "darwin-x64",
-    package: "@opencode/cli-darwin-x64-baseline",
+    package: "@opencode/cli-darwin-x64",
     os: "darwin",
     cpu: "x64",
   },
@@ -40,13 +43,13 @@ export const CLI_BINARIES: Array<{ target: string; package: string; os: string; 
   },
   {
     target: "windows-x64",
-    package: "@opencode/cli-windows-x64-baseline",
+    package: "@opencode/cli-windows-x64",
     os: "win32",
     cpu: "x64",
   },
   {
     target: "linux-x64",
-    package: "@opencode/cli-linux-x64-baseline",
+    package: "@opencode/cli-linux-x64",
     os: "linux",
     cpu: "x64",
   },
@@ -75,6 +78,19 @@ export function getCurrentCli(target = process.env.OPENCODE_TARGET ?? nativeTarg
   if (!binaryConfig) throw new Error(`CLI configuration not available for target '${target}'`)
 
   return binaryConfig
+}
+
+// LingxiCode：编译产物的入库目录。构建脚本把编译产物按平台放到
+// packages/desktop/dist/desktop-<平台>/ 下并随仓库分发，打包时从这里读取。
+// 平台由 OPENCODE_TARGET 确定（例如 windows-x64、darwin-arm64），各平台的产物并存，互不覆盖。
+/** 入库目录的名称，例如 desktop-windows-x64。 */
+export function buildOutputName(target = process.env.OPENCODE_TARGET ?? nativeTarget()) {
+  return `desktop-${target}`
+}
+
+/** 入库目录的路径，相对于 packages/desktop。 */
+export function buildOutputDir(target?: string) {
+  return join("dist", buildOutputName(target))
 }
 
 export function nodePtyPackage(target?: string) {

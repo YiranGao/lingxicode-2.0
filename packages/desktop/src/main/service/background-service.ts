@@ -18,6 +18,9 @@ import { takeSidecarProbe } from "./sidecar-probe"
 
 export * as BackgroundService from "./background-service"
 
+// LingxiCode：后台服务使用的固定端口（28896），原因见 ensure 中的说明。
+const SERVICE_PORT = String(0x70e0)
+
 const RegisteredService = Schema.Struct({ version: Schema.optional(Schema.String) })
 
 export interface Interface {
@@ -87,7 +90,12 @@ const ensure = Effect.fn("BackgroundService.ensure")(function* (mode: Background
         ...setup.cli.command,
         "serve",
         "--service",
-        ...(setup.isolated ? ["--hostname", "0.0.0.0", "--port", String(0x0c0c)] : []),
+        // LingxiCode：企业内网离线版的后台服务使用自己的固定端口。上游不指定端口，命令行程序会使用
+        // 它的默认端口（Windows 上为 28894）。如果电脑上同时装有上游的桌面版，它留下的后台服务占用着
+        // 那个端口，LingxiCode 的后台服务就无法启动，应用会一直等待。这里沿用上游“使用固定端口”的
+        // 做法，只把端口换成另一个：28896，与上游的默认端口在同一个区段，也不与上游的 28895 冲突。
+        // isolated 模式保留上游的设置。
+        ...(setup.isolated ? ["--hostname", "0.0.0.0", "--port", String(0x0c0c)] : ["--port", SERVICE_PORT]),
       ],
       onStart: (reason, previousVersion) =>
         runFork(Effect.logInfo("v2 CLI background service starting", { reason, previousVersion })),

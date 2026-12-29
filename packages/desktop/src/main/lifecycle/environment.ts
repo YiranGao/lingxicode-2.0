@@ -1,8 +1,10 @@
 import { access, unlink } from "node:fs/promises"
 import http from "node:http"
+import { delimiter, dirname, join } from "node:path"
 import { getCACertificates, setDefaultCACertificates } from "node:tls"
 import { app, shell } from "electron"
 import { Effect, Path } from "effect"
+import { dedicatedState } from "./configure"
 import { APP_USER_MODEL_ID } from "../constants"
 import { isCollidingDevShortcut } from "../identity"
 import { DesktopPaths } from "../paths"
@@ -48,15 +50,46 @@ export const preferApplicationEnvironment = Effect.gen(function* () {
   const shell = process.platform === "win32" ? null : getUserShell()
   const shellEnv = shell ? yield* loadShellEnv(shell) : null
   yield* Effect.sync(() => {
-    if (!shellEnv?.XDG_STATE_HOME) delete process.env.XDG_STATE_HOME
+    // LingxiCode：专用状态目录由 configureApplication() 设置，这里保留它（见该函数中的说明）。
+    if (!shellEnv?.XDG_STATE_HOME && process.env.XDG_STATE_HOME !== dedicatedState())
+      delete process.env.XDG_STATE_HOME
     Object.assign(process.env, {
       ...shellEnv,
       OPENCODE_EXPERIMENTAL_ICON_DISCOVERY: "true",
       OPENCODE_EXPERIMENTAL_FILEWATCHER: "true",
       OPENCODE_CLIENT: "desktop",
+      // LingxiCode：企业内网离线版需要的环境变量，仅打包版本设置。
+      ...(app.isPackaged ? enterpriseEnvironment() : {}),
     })
   })
 })
+
+// LingxiCode：企业内网离线版需要的环境变量，与命令行版启动脚本（lingxicode.bat）设置的相同。
+// 桌面版启动命令行程序时把这些变量原样传给它，使用者不需要做任何设置。
+// - OPENCODE_CONFIG_DIR：配置目录，即应用包顶层的 config 目录。企业配置，以及将来的代理、命令、技能、
+//   插件都放在这里，命令行程序会自动加载。
+// - OPENCODE_PARSERS_DIR：语法解析器目录（resources\parsers）。
+// - PATH：开头加上 resources\bin，命令行程序由此找到文件搜索工具，不再尝试联网下载。
+// - OPENCODE_DISABLE_*：禁止自动更新、联网获取模型列表、显示免费模型。
+// - NPM_CONFIG_*：禁止联网安装依赖。
+function enterpriseEnvironment(): Record<string, string> {
+  const resources = process.resourcesPath
+  const environment: Record<string, string> = {
+    OPENCODE_CONFIG_DIR: join(dirname(process.execPath), "config"),
+    OPENCODE_PARSERS_DIR: join(resources, "parsers"),
+    PATH: [join(resources, "bin"), process.env.PATH ?? ""].filter(Boolean).join(delimiter),
+    OPENCODE_DISABLE_AUTOUPDATE: "true",
+    OPENCODE_DISABLE_MODELS_FETCH: "true",
+    OPENCODE_DISABLE_FREE_MODELS: "1",
+    NPM_CONFIG_FETCH_RETRIES: "0",
+  }
+
+  // 与启动脚本一致：这两个变量在已经设置时，保留使用者原有的设置。
+  if (process.env.NPM_CONFIG_OFFLINE === undefined) environment.NPM_CONFIG_OFFLINE = "true"
+  if (process.env.NPM_CONFIG_AUDIT === undefined) environment.NPM_CONFIG_AUDIT = "false"
+
+  return environment
+}
 
 export const prepareDesktop = Effect.gen(function* () {
   const path = yield* Path.Path

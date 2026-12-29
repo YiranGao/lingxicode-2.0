@@ -1,0 +1,1 @@
+import{i as e}from"./host-_lQWJGFl.js";var t=[{state:[`opencode.global.dat`,`plugin.browser.history`]},{state:[`opencode.global.dat`,`extension.browser.history`]}];function n(n){let r=n.store(`history.earlier`,{schema:e,initial:{visits:[]},from:t}).value.visits;return n.remove(`history.earlier`),r}export{n as earlierVisits};

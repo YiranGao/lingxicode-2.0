@@ -289,9 +289,10 @@ function MarkSessionViewed(props: { sessionID: () => string | undefined }) {
 // Browser tabs and desktop windows are otherwise indistinguishable, so name them after the open session.
 function SessionDocumentTitle(props: { title: () => string | undefined }) {
   // Keyed: <Title> reads its text inside a meta effect, which would hit a stale Show accessor once the session is deleted.
+  // LingxiCode：企业内网离线版的标题，会话页面的标题为“会话名 · LingxiCode”。这里与命令行版的网页界面共用。
   return (
     <Show when={props.title()} keyed>
-      {(value) => <Title>{`${value} · OpenCode`}</Title>}
+      {(value) => <Title>{`${value} · LingxiCode`}</Title>}
     </Show>
   )
 }

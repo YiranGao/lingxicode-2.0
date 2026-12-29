@@ -206,7 +206,7 @@ function HomeStory(props: HomeArgs) {
       <HomeView
         projects={{
           ...navigation,
-          utility: { settings: () => setActivity("Opened settings"), help: () => setActivity("Opened help") },
+          utility: { settings: () => setActivity("Opened settings") },
           project: {
             ...navigation.project,
             openNewSession: home.project.openProjectNewSession,

@@ -2,18 +2,21 @@ import path from "node:path"
 
 export type Channel = "local" | "dev" | "beta" | "prod"
 
+// LingxiCode：企业内网离线版只使用正式通道（prod），它的应用名称和应用标识改为 LingxiCode 自己的。
+// 应用标识同时决定数据目录的位置（%APPDATA%\ai.lingxicode.desktop），因此与上游桌面版的数据互不影响。
+// 开发和测试通道（local、dev、beta）保留上游的取值，企业版不使用它们。
 const appNames: Record<Channel, string> = {
   local: "OpenCode Dev",
   dev: "OpenCode Dev",
   beta: "OpenCode Beta",
-  prod: "OpenCode",
+  prod: "LingxiCode",
 }
 
 const appIDs: Record<Channel, string> = {
   local: "ai.opencode.desktop.dev",
   dev: "ai.opencode.desktop.dev",
   beta: "ai.opencode.desktop.beta",
-  prod: "ai.opencode.desktop",
+  prod: "ai.lingxicode.desktop",
 }
 
 // Unpackaged dev runs keep the dev profile directory (`appID`), but use a separate Windows

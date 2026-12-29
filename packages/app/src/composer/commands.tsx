@@ -31,16 +31,13 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
   const model = input.model ?? local.model
   const modelCommand = withCategory(language.t("command.category.model"))
   const agentCommand = withCategory(language.t("command.category.agent"))
-  const providerCommand = withCategory(language.t("command.category.provider"))
   const viewCommand = withCategory(language.t("command.category.view"))
   const serverCommand = withCategory(language.t("command.category.server"))
 
-  // Mirrors the TUI's `/connect`, which the Console's setup steps tell people to run.
-  const connectProvider = async () => {
-    const { DialogConnectProvider } = await import("@/providers/connect/dialog")
-    // Like the TUI, the model chosen after connecting applies to this composer.
-    void dialog.show(() => <DialogConnectProvider directory={workspace().directory} selection={model} />)
-  }
+  // LingxiCode：企业内网离线版屏蔽 /connect 命令（连接 OpenCode Go、OpenCode Console 等在线
+  // 服务，内网无法使用）。上游在这里注册了 providerCommand（slash: "connect"）和 connectProvider
+  // 函数（打开连接对话框），一并移除。对话框组件（providers/connect/dialog）保留，设置页中的
+  // 提供商管理仍可使用它。
 
   // Mirrors the TUI's `/reload`. The server rebuilds every loaded location and announces the changed agents,
   // commands, models and skills, so the data layer refreshes them without restarting the app.
@@ -139,13 +136,6 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       title: language.t("command.usage.view"),
       description: language.t("command.usage.view.description"),
       onSelect: () => void viewUsage(),
-    }),
-    providerCommand({
-      id: "provider.connect",
-      title: language.t("command.provider.connect"),
-      description: language.t("command.provider.connect.description"),
-      slash: "connect",
-      onSelect: connectProvider,
     }),
     serverCommand({
       id: "config.reload",

@@ -14,11 +14,11 @@ type Dict = { readonly hello: string }
 
 const en: Dict = { hello: "Hello" }
 
-const de: Dict = { hello: "Hallo" }
+const zh: Dict = { hello: "你好" }
 
-const ar: Dict = { hello: "مرحبا" }
+const zht: Dict = { hello: "您好" }
 
-const readyOn = (locale: "en" | "de", dictionary: Dict) =>
+const readyOn = (locale: "en" | "zh", dictionary: Dict) =>
   createLanguageState({ initial: locale, cached: dictionary, fallbackLocale: "en", fallbackDictionary: en }).state
 
 function replay(state: LanguageState<Dict>, events: readonly LanguageEvent<Dict>[]) {
@@ -36,10 +36,10 @@ const shown = (state: LanguageState<Dict>) => ({ locale: selectLocale(state), di
 
 describe("language machine", () => {
   test("a failed chunk for a picked language keeps the current one and says so", () => {
-    const loading = transitionLanguage(readyOn("en", en), { type: "locale.requested", locale: "ar", cached: undefined })
+    const loading = transitionLanguage(readyOn("en", en), { type: "locale.requested", locale: "zht", cached: undefined })
 
     expect(loading.effects).toEqual([
-      { type: "load", attempt: 1, locale: "ar" },
+      { type: "load", attempt: 1, locale: "zht" },
       { type: "timer.start", attempt: 1, timeoutMs: LOCALE_LOAD_TIMEOUT_MS },
     ])
     expect(shown(loading.state)).toEqual({ locale: "en", dictionary: en })
@@ -47,19 +47,19 @@ describe("language machine", () => {
     const failed = transitionLanguage(loading.state, { type: "load.failed", attempt: 1 })
 
     expect(failed.state).toEqual({ status: "ready", issued: 1, locale: "en", dictionary: en })
-    expect(failed.effects).toEqual([{ type: "timer.stop" }, { type: "notify.error", locale: "ar" }])
+    expect(failed.effects).toEqual([{ type: "timer.stop" }, { type: "notify.error", locale: "zht" }])
   })
 
   test("a stored language whose chunk fails at startup falls back to English quietly", () => {
     const boot = createLanguageState<Dict>({
-      initial: "ja",
+      initial: "zht",
       cached: undefined,
       fallbackLocale: "en",
       fallbackDictionary: en,
     })
 
     expect(shown(boot.state)).toEqual({ locale: "en", dictionary: en })
-    expect(boot.effects[0]).toEqual({ type: "load", attempt: 1, locale: "ja" })
+    expect(boot.effects[0]).toEqual({ type: "load", attempt: 1, locale: "zht" })
 
     const failed = transitionLanguage(boot.state, { type: "load.failed", attempt: 1 })
 
@@ -68,47 +68,47 @@ describe("language machine", () => {
   })
 
   test("a switch keeps the previous language and direction until the new dictionary lands, then commits both", () => {
-    const loading = transitionLanguage(readyOn("de", de), { type: "locale.requested", locale: "ar", cached: undefined })
+    const loading = transitionLanguage(readyOn("zh", zh), { type: "locale.requested", locale: "zht", cached: undefined })
 
-    expect(shown(loading.state)).toEqual({ locale: "de", dictionary: de })
+    expect(shown(loading.state)).toEqual({ locale: "zh", dictionary: zh })
 
-    const loaded = transitionLanguage(loading.state, { type: "load.succeeded", attempt: 1, dictionary: ar })
+    const loaded = transitionLanguage(loading.state, { type: "load.succeeded", attempt: 1, dictionary: zht })
 
-    expect(shown(loaded.state)).toEqual({ locale: "ar", dictionary: ar })
-    expect(loaded.effects).toEqual([{ type: "timer.stop" }, { type: "persist", locale: "ar" }])
+    expect(shown(loaded.state)).toEqual({ locale: "zht", dictionary: zht })
+    expect(loaded.effects).toEqual([{ type: "timer.stop" }, { type: "persist", locale: "zht" }])
   })
 
   test("a chunk that never answers times out back to the committed language", () => {
     const result = replay(readyOn("en", en), [
-      { type: "locale.requested", locale: "ar", cached: undefined },
+      { type: "locale.requested", locale: "zht", cached: undefined },
       { type: "load.timed-out", attempt: 1 },
     ])
 
     expect(shown(result.state)).toEqual({ locale: "en", dictionary: en })
-    expect(result.effects.slice(-2)).toEqual([{ type: "timer.stop" }, { type: "notify.error", locale: "ar" }])
+    expect(result.effects.slice(-2)).toEqual([{ type: "timer.stop" }, { type: "notify.error", locale: "zht" }])
   })
 
   test.each([
-    { name: "another uncached language", next: { locale: "fr", cached: undefined }, shows: "en" },
-    { name: "a cached language", next: { locale: "de", cached: de }, shows: "de" },
+    { name: "another uncached language", next: { locale: "zh", cached: undefined }, shows: "en" },
+    { name: "a cached language", next: { locale: "zh", cached: zh }, shows: "zh" },
   ] as const)("picking $name ignores the earlier load's late result", (input) => {
     const switched = replay(readyOn("en", en), [
-      { type: "locale.requested", locale: "ar", cached: undefined },
+      { type: "locale.requested", locale: "zht", cached: undefined },
       { type: "locale.requested", ...input.next },
     ])
 
     expect(switched.effects).toContainEqual({ type: "timer.stop" })
 
-    const late = transitionLanguage(switched.state, { type: "load.succeeded", attempt: 1, dictionary: ar })
+    const late = transitionLanguage(switched.state, { type: "load.succeeded", attempt: 1, dictionary: zht })
 
     expect(late).toEqual({ state: switched.state, effects: [] })
     expect(selectLocale(late.state)).toBe(input.shows)
   })
 
   test("storage syncing during the user's own pick does not replace it", () => {
-    const loading = transitionLanguage(readyOn("en", en), { type: "locale.requested", locale: "ar", cached: undefined })
+    const loading = transitionLanguage(readyOn("en", en), { type: "locale.requested", locale: "zht", cached: undefined })
 
-    expect(transitionLanguage(loading.state, { type: "locale.synced", locale: "de", cached: de })).toEqual({
+    expect(transitionLanguage(loading.state, { type: "locale.synced", locale: "zh", cached: zh })).toEqual({
       state: loading.state,
       effects: [],
     })
@@ -116,7 +116,7 @@ describe("language machine", () => {
 
   test("a synced language loads without storing or announcing anything", () => {
     const result = replay(readyOn("en", en), [
-      { type: "locale.synced", locale: "ar", cached: undefined },
+      { type: "locale.synced", locale: "zht", cached: undefined },
       { type: "load.failed", attempt: 1 },
     ])
 
@@ -134,13 +134,13 @@ describe("language machine", () => {
 
   test("disposal stops the load timer, keeps the dictionary readable and ignores later results", () => {
     const disposed = replay(readyOn("en", en), [
-      { type: "locale.requested", locale: "ar", cached: undefined },
+      { type: "locale.requested", locale: "zht", cached: undefined },
       { type: "disposed" },
     ])
 
     expect(disposed.effects.at(-1)).toEqual({ type: "timer.stop" })
     expect(shown(disposed.state)).toEqual({ locale: "en", dictionary: en })
-    expect(transitionLanguage(disposed.state, { type: "load.succeeded", attempt: 1, dictionary: ar })).toEqual({
+    expect(transitionLanguage(disposed.state, { type: "load.succeeded", attempt: 1, dictionary: zht })).toEqual({
       state: disposed.state,
       effects: [],
     })

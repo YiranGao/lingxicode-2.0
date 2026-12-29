@@ -74,7 +74,8 @@ export function AppBaseProviders(
 
   return (
     <MetaProvider>
-      <Title>OpenCode</Title>
+      {/* LingxiCode：企业内网离线版的标题。这里与命令行版的网页界面共用，浏览器标签页的标题也一并改为 LingxiCode。 */}
+      <Title>LingxiCode</Title>
       <Font />
       <ThemeProvider onThemeApplied={(mode, scheme) => props.onThemeApplied?.(mode, scheme)}>
         <LanguageProvider locale={props.locale} onNativeTranslations={props.onNativeTranslations}>

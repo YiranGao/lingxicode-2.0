@@ -8,9 +8,15 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
-dist-ssr
+/dist/
+/dist-ssr
 *.local
+out/
+# LingxiCode：dist 目录中的编译产物和校验清单需要入库（dist 的其余内容是打包的中间结果）
+!/dist/
+/dist/*
+!/dist/desktop-windows-x64/
+!/dist/desktop-windows-x64.sha256
 
 # Editor directories and files
 .vscode/*

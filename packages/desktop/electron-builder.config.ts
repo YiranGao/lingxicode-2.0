@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { Arch, type Configuration } from "electron-builder"
 import { NativeArch } from "../../script/native-arch"
 import { DESKTOP_NATIVE_ENGLISH } from "@opencode/app/i18n/desktop-native"
-import { CLI_BINARIES, getCurrentCli, nodePtyPackage } from "./script/utils"
+import { CLI_BINARIES, buildOutputDir, getCurrentCli, nodePtyPackage } from "./script/utils"
 import { previewBinding, verifyPreviewBinding } from "./script/preview-binding"
 
 const packageDir = path.dirname(fileURLToPath(import.meta.url))
@@ -41,10 +41,12 @@ function resolveChannel() {
   return "dev"
 }
 
+// LingxiCode：企业内网离线版只使用正式通道（prod），应用标识改为 LingxiCode 自己的，
+// 与运行时的取值（src/main/identity.ts）保持一致。开发和测试通道保留上游的取值。
 const APP_IDS = {
   dev: "ai.opencode.desktop.dev",
   beta: "ai.opencode.desktop.beta",
-  prod: "ai.opencode.desktop",
+  prod: "ai.lingxicode.desktop",
 } as const
 
 // libappimage (used by AppImageLauncher) resolves the .desktop entry inside an
@@ -77,11 +79,18 @@ const getBase = (appId: string): Configuration => {
     // https://developer.gnome.org/documentation/guidelines/maintainer/integrating.html
     // https://www.electron.build/docs/linux/
     // Release builds take their version from OPENCODE_VERSION instead of rewriting package.json.
-    extraMetadata: process.env.OPENCODE_VERSION
-      ? { desktopName, version: process.env.OPENCODE_VERSION }
-      : { desktopName },
+    // LingxiCode：程序入口指向入库的编译产物目录（按平台确定），通过 extraMetadata 写入应用包内的
+    // 程序包信息，因此 package.json 中的 main 字段不需要按平台修改。
+    extraMetadata: {
+      main: `./${buildOutputDir(target.target)}/main/index.js`,
+      ...(process.env.OPENCODE_VERSION
+        ? { desktopName, version: process.env.OPENCODE_VERSION }
+        : { desktopName }),
+    },
     files: [
-      "out/**/*",
+      // LingxiCode：编译产物来自入库目录（构建脚本按平台生成，随仓库分发），
+      // 目录由当前的目标平台确定，不再使用编译工具默认的 out 目录
+      `${buildOutputDir(target.target)}/**/*`,
       "resources/**/*",
       "!resources/opencode-cli*",
       `!**/node_modules/@yuuang/ffi-rs-!(${binding}){,/**/*}`,
@@ -105,12 +114,30 @@ const getBase = (appId: string): Configuration => {
       "!**/node_modules/js-yaml/bin{,/**/*}",
     ],
     asarUnpack: ["**/node_modules/ffi-rs/**/*", `**/node_modules/@yuuang/ffi-rs-${binding}/**/*`],
+    // LingxiCode：企业内网离线版（Windows x64 免安装版）的部署包，除应用自身的文件外，还要放入配置目录、
+    // 说明文件、文件搜索工具和语法解析器。在这里声明后，打包的结果就是完整的部署目录：
+    //   LingxiCode.exe、config\、README.txt 位于应用根目录；resources\bin\rg.exe、resources\parsers\ 位于 resources 下。
+    // 桌面版运行时会自动使用这些位置（见 src/main/lifecycle/environment.ts）。其他平台仍按上游的方式打包。
+    ...(target.os === "win32"
+      ? {
+          extraFiles: [
+            { from: "../../artifacts/desktop-win-x64/attached/config", to: "config" },
+            { from: "../../artifacts/desktop-win-x64/attached/README.txt", to: "README.txt" },
+          ],
+        }
+      : {}),
     extraResources: [
       {
         from: "resources/",
         to: "",
         filter: ["opencode-cli", "opencode-cli.exe", "opencode-cli.version"],
       },
+      ...(target.os === "win32"
+        ? [
+            { from: "../../artifacts/desktop-win-x64/attached/bin", to: "bin" },
+            { from: "../../offline-cache/parsers", to: "parsers" },
+          ]
+        : []),
     ],
     // Electron stores cookies in plain text by default. The browser pane keeps sign-ins, so encrypt them with the OS
     // key store (Keychain, DPAPI, libsecret or kwallet). This is one-way: turning it off again loses every cookie.
@@ -279,18 +306,16 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "OpenCode",
-        protocols: { name: "OpenCode", schemes: ["opencode"] },
+        // LingxiCode：企业内网离线版。产品名称决定主程序文件的名称（LingxiCode.exe）。
+        productName: "LingxiCode",
+        protocols: { name: "LingxiCode", schemes: ["opencode"] },
         // An Icon Composer package compiles to Assets.car, which macOS 26 and later draw the app icon from
         // (Dock, Finder, system dialogs and the system icon styles). Older macOS keeps using the ICNS.
         mac: { ...base.mac, icon: "resources/icons/icon.icon" },
         // The DMG volume icon would otherwise use the same actool-generated ICNS.
         dmg: { icon: "resources/icons/icon.icns" },
-        publish: {
-          provider: "generic",
-          url: "https://opencode.ai/update/api/latest/desktop/opencode/",
-          channel: "latest",
-        },
+        // LingxiCode：企业内网离线版不自动更新。上游在这里配置更新地址，打包工具据此在安装包中生成
+        // app-update.yml，应用启动后即按该地址检查更新。这里不再配置更新地址。
         deb: { fpm: [metainfoFpm(appId), legacyDesktopEntryFpm] },
         rpm: { packageName: "opencode", fpm: [rpmNoBuildIdLinksFpm, metainfoFpm(appId), legacyDesktopEntryFpm] },
       }

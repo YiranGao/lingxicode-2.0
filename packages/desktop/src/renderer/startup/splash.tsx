@@ -1,7 +1,7 @@
 import { Splash } from "@opencode/ui/logo"
-import { Wordmark } from "@opencode/ui/wordmark"
+import { Logo } from "@opencode/ui/logo"
 import type { Platform } from "@opencode/app/desktop"
-import { onCleanup, onMount, Show } from "solid-js"
+import { onMount, Show } from "solid-js"
 import "./splash.css"
 
 export function LoadingSplash(props: {
@@ -13,25 +13,11 @@ export function LoadingSplash(props: {
   onDrawEnd: () => void
 }) {
   onMount(() => {
-    if (!props.drawingPaused) return
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
-
-    const start = () => {
-      if (document.visibilityState !== "visible" || !document.hasFocus()) return
-      props.onDrawStart()
-
-      if (motion.matches) props.onDrawEnd()
-    }
-
-    window.addEventListener("focus", start)
-    document.addEventListener("visibilitychange", start)
-    motion.addEventListener("change", start)
-    start()
-    onCleanup(() => {
-      window.removeEventListener("focus", start)
-      document.removeEventListener("visibilitychange", start)
-      motion.removeEventListener("change", start)
-    })
+    // LingxiCode：上游的首启动画面是 OpenCode 字标的手写描边动画，动画结束（onAnimationEnd）
+    // 后才开始淡出、显示主界面，并且窗口需要在可见并获得焦点后才开始绘制。替换为 LingxiCode
+    // 的静态标志后没有动画，挂载后立即依次发出开始与结束事件，让画面直接进入淡出流程。
+    props.onDrawStart()
+    props.onDrawEnd()
   })
 
   const titlebarHeight = () => {
@@ -72,19 +58,12 @@ export function LoadingSplash(props: {
           "padding-block-end": "8px",
           "padding-inline": "32px",
         }}
-        onAnimationEnd={(event) => {
-          if (event.animationName === "first-launch-wordmark-draw") props.onDrawEnd()
-        }}
       >
         <div class="relative size-full">
           <div class="absolute inset-x-0 top-[25.375%]">
             <div class="mx-auto w-full max-w-[720px]">
-              <Wordmark
-                outline
-                fade={false}
-                muted={false}
-                class="mx-auto block h-auto w-4/5 text-v2-icon-icon-faint opacity-50"
-              />
+              {/* LingxiCode：淡色大字的标志（图形加 LINGXI CODE 字样），沿用上游首启动画面的位置和呈现。 */}
+              <Logo class="mx-auto block w-4/5 text-v2-icon-icon-faint opacity-50" />
             </div>
           </div>
         </div>

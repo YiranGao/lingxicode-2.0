@@ -16,3 +16,20 @@ macOS uses in System Settings lists. Regenerate them from the 1024px image and r
 
 For unpackaged Electron on macOS, `app.dock.setIcon()` should use a PNG. Keep `dock.png` in each channel folder synced with the
 extracted `icon_128x128@2x.png` from that channel's `icon.icns` so the dev Dock icon matches the packaged app inset.
+
+## LingxiCode 图标（企业内网离线版）
+
+企业版只使用正式通道（`prod`）。`icons/prod` 中 Windows 和 Linux 用到的图标文件，已经替换为 LingxiCode 的图标。
+
+- 源图是矢量图：`icons/lingxi/logo.svg`。
+- 重新生成的方法：在 `packages/desktop` 目录下执行下面的命令。它需要联网下载工具，只在图标变更时执行；生成的文件直接纳入版本管理，打包时不需要再生成。
+
+  ```sh
+  bunx @tauri-apps/cli@2.13.0 icon icons/lingxi/logo.svg -o <输出目录>
+  ```
+
+  然后把输出目录中的 `icon.ico`、`icon.png`、`32x32.png`、`64x64.png`、`128x128.png`、`128x128@2x.png`、`StoreLogo.png`
+  以及各个 `Square*Logo.png` 复制到 `icons/prod`。
+- `icon.ico` 包含 16、24、32、48、64、256 六种尺寸。
+- **尚未替换的图标**：macOS 专用的 `icon.icns`、`icon.icon` 和 `dock.png` 仍然是上游的图标，制作 macOS 版时需要按照上面的
+  方法重新制作。`icons/dev` 和 `icons/beta` 是开发和测试通道使用的图标，企业版不使用，也保持上游的图标不变。
