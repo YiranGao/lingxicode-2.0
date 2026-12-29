@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { Arch, type Configuration } from "electron-builder"
 import { NativeArch } from "../../script/native-arch"
 import { DESKTOP_NATIVE_ENGLISH } from "@opencode/app/i18n/desktop-native"
-import { CLI_BINARIES, getCurrentCli, nodePtyPackage } from "./script/utils"
+import { CLI_BINARIES, buildOutputDir, getCurrentCli, nodePtyPackage } from "./script/utils"
 import { previewBinding, verifyPreviewBinding } from "./script/preview-binding"
 
 const packageDir = path.dirname(fileURLToPath(import.meta.url))
@@ -79,12 +79,18 @@ const getBase = (appId: string): Configuration => {
     // https://developer.gnome.org/documentation/guidelines/maintainer/integrating.html
     // https://www.electron.build/docs/linux/
     // Release builds take their version from OPENCODE_VERSION instead of rewriting package.json.
-    extraMetadata: process.env.OPENCODE_VERSION
-      ? { desktopName, version: process.env.OPENCODE_VERSION }
-      : { desktopName },
+    // LingxiCode：程序入口指向入库的编译产物目录（按平台确定），通过 extraMetadata 写入应用包内的
+    // 程序包信息，因此 package.json 中的 main 字段不需要按平台修改。
+    extraMetadata: {
+      main: `./${buildOutputDir(target.target)}/main/index.js`,
+      ...(process.env.OPENCODE_VERSION
+        ? { desktopName, version: process.env.OPENCODE_VERSION }
+        : { desktopName }),
+    },
     files: [
-      // LingxiCode：编译产物来自入库目录（构建脚本生成，随仓库分发），不再使用编译工具默认的 out 目录
-      "dist/desktop-windows-x64/**/*",
+      // LingxiCode：编译产物来自入库目录（构建脚本按平台生成，随仓库分发），
+      // 目录由当前的目标平台确定，不再使用编译工具默认的 out 目录
+      `${buildOutputDir(target.target)}/**/*`,
       "resources/**/*",
       "!resources/opencode-cli*",
       `!**/node_modules/@yuuang/ffi-rs-!(${binding}){,/**/*}`,

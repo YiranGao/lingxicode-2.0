@@ -80,6 +80,19 @@ export function getCurrentCli(target = process.env.OPENCODE_TARGET ?? nativeTarg
   return binaryConfig
 }
 
+// LingxiCode：编译产物的入库目录。构建脚本把编译产物按平台放到
+// packages/desktop/dist/desktop-<平台>/ 下并随仓库分发，打包时从这里读取。
+// 平台由 OPENCODE_TARGET 确定（例如 windows-x64、darwin-arm64），各平台的产物并存，互不覆盖。
+/** 入库目录的名称，例如 desktop-windows-x64。 */
+export function buildOutputName(target = process.env.OPENCODE_TARGET ?? nativeTarget()) {
+  return `desktop-${target}`
+}
+
+/** 入库目录的路径，相对于 packages/desktop。 */
+export function buildOutputDir(target?: string) {
+  return join("dist", buildOutputName(target))
+}
+
 export function nodePtyPackage(target?: string) {
   const cli = getCurrentCli(target)
 

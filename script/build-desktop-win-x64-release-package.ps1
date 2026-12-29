@@ -98,7 +98,8 @@ $ElectronExe = Join-Path $DesktopDir "node_modules\electron\dist\electron.exe"
 $ReleaseDir = Join-Path $Root "artifacts\desktop-win-x64\release"
 $LogDir = Join-Path $Root "dist\desktop-logs"
 
-# 入库的编译产物目录和校验清单（构建脚本的输出）
+# 入库的编译产物目录和校验清单（构建脚本的输出）。
+# 编译产物按平台分目录存放（dist\desktop-<平台>\），本脚本只负责 Windows x64。
 $StageDir = Join-Path $DesktopDir "dist\desktop-windows-x64"
 $ChecksumFile = Join-Path $DesktopDir "dist\desktop-windows-x64.sha256"
 # 打包输出的应用目录（不入库）

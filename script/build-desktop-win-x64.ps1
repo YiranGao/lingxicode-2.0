@@ -79,7 +79,8 @@ $Root = Split-Path -Parent $PSScriptRoot
 $DesktopDir = Join-Path $Root "packages\desktop"
 $CliBinDir = Join-Path $Root "packages\cli\dist\cli-windows-x64\bin"
 
-# 入库的编译产物目录和校验清单（打包脚本的输入）
+# 入库的编译产物目录和校验清单（打包脚本的输入）。
+# 编译产物按平台分目录存放（dist\desktop-<平台>\），本脚本只负责 Windows x64。
 $StageDir = Join-Path $DesktopDir "dist\desktop-windows-x64"
 $ChecksumFile = Join-Path $DesktopDir "dist\desktop-windows-x64.sha256"
 # 编译日志的存放位置。dist 目录不纳入版本管理。
